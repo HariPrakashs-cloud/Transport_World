@@ -1,0 +1,6415 @@
+/* Transport World - Refined Storybook Palette, 8px Spacing Grid & Fully Responsive UI (v7) */
+
+:root {
+  /* === Colorful Joyful Plain Solid Canvas Backgrounds === */
+  --canvas-home: #68C2F5;
+  --canvas-land: #60DC9C;
+  --canvas-water: #4AD0D8;
+  --canvas-air: #74B9FF;
+
+  /* === Clean Surfaces & High-Contrast Reference Palette === */
+  --ref-navy: #0F2A52;
+  --ref-cream-top: #FFFDF6;
+  --ref-cream-bot: #FFF2D4;
+  --ref-blue: #2B84F0;
+  --ref-blue-hi: #63BAFF;
+  --ref-yellow: #FFD142;
+  --ref-yellow-deep: #F5A623;
+  --ref-green: #16BA5A;
+  --ref-green-deep: #0E8F43;
+  --ref-well-bg: #DCEEFF;
+  --surface: #FFFDF6;
+  --surface-soft: #EBF5FF;
+  --surface-border: #9CC6F0;
+  --ink: #0F2A52;
+  --ink-muted: #3A567A;
+
+  /* === Bold High-Contrast Signature Palette === */
+  --emerald: #16A364;
+  --emerald-light: #2DC27D;
+  --emerald-soft: #CEF5E2;
+  --emerald-deep: #0E7A4A;
+
+  --ocean: #0E87B8;
+  --ocean-light: #29A8DA;
+  --ocean-soft: #C7EEFC;
+  --ocean-deep: #086387;
+
+  --sky: #2B74E8;
+  --sky-light: #5292F5;
+  --sky-soft: #D3E4FF;
+  --sky-deep: #1A51AD;
+
+  --amber: #FFC93C;
+  --amber-light: #FFDA6B;
+  --amber-soft: #FFF1C2;
+  --amber-deep: #C98908;
+
+  --coral: #EB523D;
+  --coral-light: #FF7864;
+  --coral-soft: #FFE0DA;
+  --coral-deep: #B93220;
+
+  --violet: #6B4CE6;
+  --violet-light: #8970EE;
+  --violet-soft: #E6DFFE;
+  --violet-deep: #4A2FB3;
+
+  /* === 8px Spacing Scale === */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* === Layout & Elevation === */
+  --max-w: 940px;
+  --r-xl: 28px;
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 12px;
+  --shadow-card: 0 10px 24px rgba(23, 50, 86, 0.09);
+  --shadow-soft: 0 4px 12px rgba(23, 50, 86, 0.08);
+  --shadow-float: 0 14px 32px rgba(23, 50, 86, 0.16);
+
+  /* === Typography === */
+  --font-display: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: var(--font-body);
+  color: var(--ink);
+  user-select: none;
+  background-color: var(--canvas-home);
+}
+
+.app-root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Plain solid background layer (instant switch — no sluggish color bleed) */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  background-color: var(--canvas-home);
+  background-image: none;
+  z-index: 0;
+}
+
+.world-splash .bg-layer {
+  background-color: var(--canvas-home);
+  background-image: url('../Assets/Environments/splash_bg.jpg?v=57');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+/* Transport-themed world canvases with crisp grounded horizon bands (no floating!) */
+.world-land .bg-layer {
+  background-color: var(--canvas-land);
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 48px, #FFD147 48px 96px, transparent 96px 144px),
+    linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 80%, #445670 80%, #445670 94%, #2CA668 94%, #2CA668 100%);
+  background-size: 100% 7px, 100% 100%;
+  background-position: 0 87%, 0 0;
+  background-repeat: repeat-x, no-repeat;
+}
+
+.world-water .bg-layer {
+  background-color: var(--canvas-water);
+  background-image:
+    linear-gradient(180deg, #54DCE6 0%, #54DCE6 76%, #1CA3C8 76%, #1CA3C8 86%, #0E7EA6 86%, #0E7EA6 100%);
+}
+
+.world-air .bg-layer {
+  background-color: var(--canvas-air);
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 56px, #FFFFFF 56px 104px, transparent 104px 160px),
+    linear-gradient(180deg, #5BB6F7 0%, #99D5FF 76%, #45B87A 76%, #45B87A 82%, #475569 82%, #475569 94%, #45B87A 94%, #45B87A 100%);
+  background-size: 100% 6px, 100% 100%;
+  background-position: 0 88%, 0 0;
+  background-repeat: repeat-x, no-repeat;
+}
+
+.world-fx-canvas,
+.bg-overlay {
+  display: none;
+}
+
+/* Centered responsive stage with consistent padding & rhythm */
+.screen-root {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  padding: clamp(12px, 2.5vw, 24px);
+}
+
+.screen-root.align-top {
+  justify-content: center;
+}
+
+.particles-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== REUSABLE 9-SLICE REFERENCE UI PANELS ==================== */
+.ref-panel-blue {
+  -webkit-appearance: none;
+  appearance: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 16px;
+  border-image-source: url('../Assets/UI/Panels/panel_blue_cream.png?v=18');
+  border-image-slice: 60 fill;
+  border-image-width: 26px;
+  border-image-repeat: stretch;
+  background-color: transparent;
+  filter: drop-shadow(0 8px 16px rgba(15, 42, 82, 0.2));
+}
+
+.ref-panel-gold {
+  -webkit-appearance: none;
+  appearance: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 16px;
+  border-image-source: url('../Assets/UI/Panels/panel_gold_cream.png?v=18');
+  border-image-slice: 60 fill;
+  border-image-width: 26px;
+  border-image-repeat: stretch;
+  background-color: transparent;
+  filter: drop-shadow(0 12px 24px rgba(15, 42, 82, 0.26));
+}
+
+.ref-tab-pill {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.6px;
+  color: #FFFFFF;
+  -webkit-text-stroke: 3px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 6px 22px;
+  border-image-source: url('../Assets/UI/Panels/tab_select_level.png?v=18');
+  border-image-slice: 32 54 34 54 fill;
+  border-image-width: 14px 26px 16px 26px;
+  border-image-repeat: stretch;
+  background-color: transparent;
+  padding: 4px 16px 8px;
+  min-height: 44px;
+  filter: drop-shadow(0 4px 8px rgba(15, 42, 82, 0.22));
+}
+
+.ref-hud-cream {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px 20px;
+  border-image-source: url('../Assets/UI/Panels/hud_cream_bar.png?v=18');
+  border-image-slice: 46 60 46 60 fill;
+  border-image-width: 22px 28px;
+  border-image-repeat: stretch;
+  background: transparent;
+  filter: drop-shadow(0 5px 10px rgba(15, 42, 82, 0.16));
+}
+
+.ref-banner-title {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 14px 28px;
+  border-image-source: url('../Assets/UI/Panels/banner_title.png?v=18');
+  border-image-slice: 60 88 60 88 fill;
+  border-image-width: 26px 40px;
+  border-image-repeat: stretch;
+  background: transparent;
+  filter: drop-shadow(0 8px 14px rgba(15, 42, 82, 0.22));
+}
+
+
+
+.ref-vehicle-well {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 12px 12px 14px 12px;
+  border-image-source: url('../Assets/UI/Panels/panel_board.png?v=21');
+  border-image-slice: 56 56 64 56 fill;
+  border-image-width: 22px 22px 24px 22px;
+  border-image-repeat: stretch;
+  background-color: transparent;
+  filter: drop-shadow(0 6px 12px rgba(15, 42, 82, 0.16));
+}
+
+/* ==================== PLAY STORE 2D SPRITE TOP HUD BAR ==================== */
+.top-bar {
+  width: min(var(--max-w), 100%);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px 18px;
+  border-image-source: url('../Assets/UI/Panels/hud_cream_bar.png?v=18');
+  border-image-slice: 46 60 46 60 fill;
+  border-image-width: 22px 28px;
+  border-image-repeat: stretch;
+  background: transparent;
+  padding: 2px 8px 5px;
+  filter: drop-shadow(0 5px 10px rgba(15, 42, 82, 0.16));
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.top-bar-left,
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* ==================== UI SPRITE ICON SIZING ==================== */
+.ui-coin-sprite {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.ui-btn-sprite-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.ui-zone-sprite {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.ui-star-sprite {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.ui-mini-sprite {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
+.ui-state-sprite {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.ui-arrow-sprite {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.ui-medal-sprite {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.ui-reward-sprite {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.ui-deco-flag {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.level-stars .ui-mini-sprite {
+  width: 28px;
+  height: 28px;
+}
+
+.level-stars .ui-star-sprite {
+  width: 22px;
+  height: 22px;
+}
+
+.badge-chip .ui-mini-sprite {
+  width: 34px;
+  height: 34px;
+}
+
+.setting-label .ui-mini-sprite {
+  width: 32px;
+  height: 32px;
+}
+
+.complete-stars .ui-star-sprite {
+  width: 54px;
+  height: 54px;
+}
+
+.icon-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  flex-shrink: 0;
+}
+
+.icon-btn.sun,
+.icon-btn.lavender {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.icon-btn:hover { transform: translateY(-3px) scale(1.06); filter: brightness(1.05); }
+.icon-btn:active { transform: translateY(2px) scale(0.96); }
+
+.banner-title {
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.9vw, 19px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 5px 18px;
+  border-image-source: url('../Assets/UI/Panels/tab_select_level.png?v=18');
+  border-image-slice: 32 54 34 54 fill;
+  border-image-width: 12px 22px 14px 22px;
+  border-image-repeat: stretch;
+  background-color: transparent;
+  padding: 4px 16px 7px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-text-stroke: 2.5px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+  justify-self: center;
+}
+
+.star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 5px 14px;
+  border-image-source: url('../Assets/UI/Buttons/btn_yellow.png?v=18');
+  border-image-slice: 54 78 54 78 fill;
+  border-image-width: 20px 26px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: var(--ref-navy);
+  padding: 1px 10px 4px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 5px 14px;
+  border-image-source: url('../Assets/UI/Buttons/btn_cream.png?v=18');
+  border-image-slice: 54 78 54 78 fill;
+  border-image-width: 20px 26px;
+  border-image-repeat: stretch;
+  background: transparent;
+  padding: 1px 10px 4px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ref-navy);
+  white-space: nowrap;
+}
+
+/* ==================== 9-SLICE 3D TACTILE BUTTONS (NORMAL / HOVER / PRESSED / DISABLED / SELECTED) ==================== */
+.big-btn,
+.ref-btn {
+  position: relative;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px 24px;
+  border-image-slice: 52 84 52 84 fill;
+  border-image-width: 24px 36px;
+  border-image-repeat: stretch;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 23px);
+  font-weight: 700;
+  padding: 6px 14px 10px;
+  min-width: 170px;
+  color: #FFFFFF;
+  -webkit-text-stroke: 3px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  filter: drop-shadow(0 5px 10px rgba(15, 42, 82, 0.18));
+  transition: transform 0.13s ease, filter 0.13s ease;
+  white-space: nowrap;
+}
+
+.big-btn:hover:not(:disabled),
+.ref-btn:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  filter: brightness(1.07) drop-shadow(0 8px 14px rgba(15, 42, 82, 0.24));
+}
+
+.big-btn:active:not(:disabled),
+.ref-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+  filter: brightness(0.97) drop-shadow(0 2px 4px rgba(15, 42, 82, 0.2));
+}
+
+.big-btn:disabled,
+.ref-btn:disabled,
+.big-btn.is-disabled,
+.ref-btn.is-disabled {
+  border-image-source: url('../Assets/UI/Buttons/btn_disabled.png?v=18');
+  color: #4A607D;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  cursor: not-allowed;
+  filter: none;
+  opacity: 0.85;
+}
+
+.btn-play { border-image-source: url('../Assets/UI/Buttons/btn_green.png?v=18'); }
+.btn-blue { border-image-source: url('../Assets/UI/Buttons/btn_blue.png?v=18'); }
+.btn-blue:hover:not(:disabled) { border-image-source: url('../Assets/UI/Buttons/btn_hover_blue.png?v=18'); }
+.btn-blue:active:not(:disabled) { border-image-source: url('../Assets/UI/Buttons/btn_pressed_blue.png?v=18'); }
+.btn-sun,
+.ref-btn-yellow {
+  border-image-source: url('../Assets/UI/Buttons/btn_yellow.png?v=18');
+  color: var(--ref-navy);
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.btn-coral { border-image-source: url('../Assets/UI/Buttons/btn_coral.png?v=18'); }
+.btn-lavender { border-image-source: url('../Assets/UI/Buttons/btn_violet.png?v=18'); }
+
+.big-btn::after { display: none; }
+
+.arrow-coin-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.13s ease, filter 0.13s ease, opacity 0.15s ease;
+}
+
+.arrow-coin-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.08); filter: brightness(1.06); }
+.arrow-coin-btn:active:not(:disabled) { transform: translateY(2px) scale(0.94); }
+.arrow-coin-btn:disabled { opacity: 0.5; filter: grayscale(0.45); cursor: not-allowed; }
+
+/* ==================== SPLASH & HOME ==================== */
+.splash-wrap {
+  width: min(var(--max-w), 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--sp-4);
+}
+
+.home-status-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.home-status-left,
+.home-progress-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-progress-text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ref-navy);
+  white-space: nowrap;
+}
+
+.logo-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-parade {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: -14px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.logo-parade img {
+  height: clamp(38px, 6vw, 56px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(15, 42, 82, 0.2));
+}
+
+.logo-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px clamp(20px, 5vw, 44px) 10px;
+  min-width: min(540px, 92vw);
+}
+
+.logo-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5.2vw, 54px);
+  font-weight: 700;
+  line-height: 1.04;
+  color: var(--ref-navy);
+  -webkit-text-stroke: 3px #FFFFFF;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 rgba(15, 42, 82, 0.16);
+}
+
+.logo-title span { color: var(--ref-blue); }
+
+.logo-sub {
+  margin-top: 6px;
+  background: linear-gradient(180deg, #FFE066 0%, #FFB824 100%);
+  border: 2.5px solid var(--ref-navy);
+  color: var(--ref-navy);
+  font-family: var(--font-display);
+  font-size: clamp(11px, 1.4vw, 13.5px);
+  font-weight: 700;
+  padding: 2px 16px;
+  border-radius: 999px;
+  letter-spacing: 1.1px;
+}
+
+.hero-stage {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-1) 0;
+}
+
+.hero-vehicle-board {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 4px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 224px;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.hero-vehicle-board:hover {
+  transform: translateY(-6px) scale(1.03);
+  filter: brightness(1.04) drop-shadow(0 12px 18px rgba(15, 42, 82, 0.24));
+}
+
+.splash-cta-row {
+  position: relative;
+}
+
+.splash-flag-deco {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hero-cat-pill {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #FFFFFF;
+  padding: 2px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.hero-cat-pill.land { background: var(--emerald); }
+.hero-cat-pill.water { background: var(--ocean); }
+.hero-cat-pill.air { background: var(--sky); }
+
+.home-progress-mini {
+  display: inline-block;
+  width: 120px;
+  height: 14px;
+  background: #D8E6F5;
+  border: 2.5px solid var(--ref-navy);
+  border-radius: 999px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.home-progress-mini > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #16BA5A 0%, #9CE04B 60%, #FFD142 100%);
+  border-radius: 999px;
+}
+
+.hero-vehicle {
+  width: 100%;
+  height: calc(100% - 26px);
+  min-height: 70px;
+  object-fit: contain;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+
+.home-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+
+.round-tile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 5px 18px 8px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 7px 20px;
+  border-image-source: url('../Assets/UI/Buttons/btn_cream.png?v=18');
+  border-image-slice: 54 78 54 78 fill;
+  border-image-width: 24px 32px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: var(--ref-navy);
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 8px rgba(15, 42, 82, 0.16));
+  transition: transform 0.13s ease, filter 0.13s ease;
+}
+
+.round-tile-btn:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.04) drop-shadow(0 7px 12px rgba(15, 42, 82, 0.2)); }
+.round-tile-btn:active { transform: translateY(2px) scale(0.96); }
+
+/* ==================== LARGE GROUNDED INTERACTIVE TOBY CHARACTER ==================== */
+.toby-actor,
+.toby-actor.toby-lg,
+.toby-actor.toby-md,
+.toby-actor.toby-sm,
+.toby-actor.toby-fb {
+  position: relative;
+  width: clamp(168px, 26vw, 290px);
+  height: clamp(194px, 30vw, 334px);
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.toby-actor:hover {
+  transform: translateY(-2px);
+}
+
+.toby-tap-badge {
+  position: absolute;
+  top: 10px;
+  right: -4px;
+  background: var(--amber);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  z-index: 3;
+  animation: streakGlow 1.6s ease-in-out infinite;
+  pointer-events: none;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.toby-platform {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #E6EEF6 0%, #B7C9DC 100%);
+  border: 2.5px solid var(--ink);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+.world-air .toby-platform { opacity: 1; }
+
+/* Rich, unmistakable grounded contact shadow right beneath Toby's shoe soles! */
+.toby-shadow {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(10, 28, 52, 0.56) 0%, rgba(10, 28, 52, 0.30) 48%, rgba(10, 28, 52, 0) 76%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.toby-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 6px 8px rgba(10, 28, 52, 0.24));
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Feet stay 100% locked flat on the ground shadow while chest gently breathes! */
+.toby-motion-breathe,
+.toby-motion-walk,
+.toby-motion-talk,
+.toby-motion-explain,
+.toby-motion-think,
+.toby-motion-hop,
+.toby-motion-pop {
+  animation: tobyGroundedBreathe 3.8s ease-in-out infinite;
+}
+
+@keyframes tobyGroundedBreathe {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(1.015) scaleX(0.992); }
+}
+
+/* ==================== GAMEPLAY PANEL ==================== */
+.game-panel {
+  width: min(var(--max-w), 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+/* ==================== REFERENCE QUESTION SHELL, FOOTER, DOTS & PAGER ==================== */
+.question-shell {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: 6px 8px 8px;
+}
+
+.identify-shell {
+  padding-top: 12px;
+}
+
+.question-bar-inline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF6DE 100%);
+  border: 3px solid var(--ref-navy);
+  border-radius: 18px;
+  padding: 10px 18px;
+  box-shadow: 0 4px 0 #CFE0F2, 0 6px 12px rgba(15, 42, 82, 0.1);
+}
+
+.journey-route-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+
+.corner-speaker {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  z-index: 5;
+}
+
+.question-speaker-btn {
+  width: 48px;
+  height: 48px;
+}
+
+.identify-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.05fr) minmax(240px, 1fr);
+  align-items: center;
+  gap: var(--sp-5);
+  padding-right: 12px;
+}
+
+.identify-vehicle-well {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: clamp(220px, 32vh, 276px);
+  padding: 18px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.identify-vehicle-well:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+.identify-vehicle-well > img {
+  width: 98%;
+  height: clamp(185px, 27vh, 232px);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.tap-sound-hint {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ref-blue);
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #9EC7EE;
+  border-radius: 999px;
+  padding: 2px 12px;
+}
+
+.identify-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-right: 26px;
+}
+
+.identify-q {
+  text-align: center;
+  font-size: clamp(18px, 2.3vw, 23px);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF6DE 100%);
+  border: 3px solid var(--ref-navy);
+  border-radius: 18px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 0 #CFE0F2, 0 6px 12px rgba(15, 42, 82, 0.1);
+}
+
+.options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.choice-card.ref-pill-choice {
+  width: 100%;
+  min-height: 58px;
+  padding: 4px 12px 6px 20px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 7px 20px;
+  border-image-source: url('../Assets/UI/Buttons/btn_cream.png?v=18');
+  border-image-slice: 54 78 54 78 fill;
+  border-image-width: 24px 32px;
+  border-image-repeat: stretch;
+  background: transparent;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.1vw, 22px);
+  font-weight: 700;
+  color: var(--ref-navy);
+  cursor: pointer;
+  filter: drop-shadow(0 3px 6px rgba(15, 42, 82, 0.14));
+  transition: transform 0.13s ease, filter 0.13s ease;
+}
+
+.choice-card.ref-pill-choice .choice-label {
+  flex: 1;
+  text-align: center;
+}
+
+.choice-state-slot {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.choice-card.ref-pill-choice:hover:not(.correct-flash):not(.wrong-shake) {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.04) drop-shadow(0 6px 10px rgba(15, 42, 82, 0.18));
+}
+
+.choice-card.ref-pill-choice:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+.choice-card.ref-pill-choice.correct-flash,
+.choice-card.ref-pill-choice.selected {
+  border-image-source: url('../Assets/UI/Buttons/btn_green.png?v=18');
+  background: transparent;
+  color: #FFFFFF;
+  -webkit-text-stroke: 2.5px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+}
+
+.choice-card.ref-pill-choice.wrong-shake {
+  border-image-source: url('../Assets/UI/Buttons/btn_coral.png?v=18');
+  background: transparent;
+  color: #FFFFFF;
+  -webkit-text-stroke: 2.5px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+}
+
+.q-footer-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 2px dashed rgba(43, 132, 240, 0.25);
+}
+
+.q-hint-btn {
+  min-width: 124px;
+  font-size: 16px;
+  padding: 2px 10px 4px;
+  border-width: 6px 18px;
+  border-image-width: 22px 28px;
+}
+
+.q-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.q-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #DCE8F6;
+  border: 2.5px solid var(--ref-navy);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.q-dot.done {
+  background: var(--ref-green);
+}
+
+.q-dot.active {
+  background: var(--ref-blue);
+  transform: scale(1.22);
+}
+
+.q-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFF7DF;
+  border: 2.5px solid var(--ref-navy);
+  border-radius: 999px;
+  padding: 2px 6px;
+}
+
+.q-pager .arrow-coin-btn {
+  width: 34px;
+  height: 34px;
+}
+
+.q-pager .ui-arrow-sprite {
+  width: 32px;
+  height: 32px;
+}
+
+.q-pager-text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ref-navy);
+  min-width: 44px;
+  text-align: center;
+}
+
+.toby-strip-compact {
+  margin-top: -6px;
+}
+
+.toby-strip-compact .toby-actor.toby-sm {
+  width: clamp(132px, 18vw, 184px);
+  height: clamp(152px, 21vw, 212px);
+}
+
+.question-text {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.5vw, 25px);
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* ==================== PROGRESS BAR, STREAK & HINT BUTTON ==================== */
+.level-progress-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.level-progress-track {
+  flex: 1;
+  height: 14px;
+  background: rgba(15, 39, 68, 0.12);
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(15, 39, 68, 0.12);
+}
+
+.level-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald) 0%, var(--amber) 100%);
+  transition: width 0.5s cubic-bezier(0.25, 0.9, 0.35, 1.15);
+}
+
+.level-progress-label {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--amber);
+  color: var(--ink);
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--amber-deep);
+  animation: streakGlow 1.5s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.streak-pill svg { width: 17px; height: 17px; }
+
+.hint-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: url('../Assets/UI/Buttons/btn_gold.png?v=15') center / 100% 100% no-repeat;
+  color: var(--ink);
+  border: none;
+  padding: 7px 18px 11px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hint-chip-btn:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.06); }
+.hint-chip-btn:active { transform: translateY(3px) scale(0.95); }
+
+/* Engaging Micro-Animations */
+.star-pill.star-pop { animation: starPop 0.42s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.board-pop { animation: boardPop 0.34s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.toby-tap-pop { animation: tobyTapPop 0.42s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.enter-stage > * { animation: stageEnter 0.32s ease both; }
+.enter-stage > *:nth-child(2) { animation-delay: 0.04s; }
+.enter-stage > *:nth-child(3) { animation-delay: 0.08s; }
+.enter-stage > *:nth-child(4) { animation-delay: 0.12s; }
+
+@keyframes starPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.24); }
+  100% { transform: scale(1); }
+}
+@keyframes boardPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes tobyTapPop {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+@keyframes stageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes streakGlow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Horizontal Toby + Board stage */
+.play-stage {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--sp-5);
+}
+
+.toby-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  width: clamp(192px, 28vw, 294px);
+  flex-shrink: 0;
+}
+
+.toby-speech {
+  background: linear-gradient(180deg, #FFFDF6 0%, #FFF3D4 100%);
+  border: 3.5px solid var(--ref-navy);
+  border-radius: 22px;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--ref-navy);
+  text-align: center;
+  box-shadow: 0 4px 0 rgba(15, 42, 82, 0.18);
+  position: relative;
+  width: 100%;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.toby-speech.hint-active {
+  background: linear-gradient(180deg, #FFF2EE 0%, #FFD6CC 100%);
+  border-color: var(--coral-deep);
+  color: #7A2315;
+}
+
+.toby-speech.good-active {
+  background: linear-gradient(180deg, #F0FFF6 0%, #C8F7DC 100%);
+  border-color: var(--emerald-deep);
+  color: #105535;
+}
+
+.toby-speech::after { display: none; }
+
+/* ==================== VEHICLE DISPLAY BOARD ==================== */
+.vehicle-stage {
+  flex: 1;
+  max-width: 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.draggable-vehicle,
+.vehicle-board {
+  position: relative;
+  width: 100%;
+  height: clamp(190px, 28vh, 232px);
+  border-style: solid;
+  border-color: transparent;
+  border-width: 12px 12px 14px 12px;
+  border-image-source: url('../Assets/UI/Panels/panel_board.png?v=21');
+  border-image-slice: 56 56 64 56 fill;
+  border-image-width: 22px 22px 24px 22px;
+  border-image-repeat: stretch;
+  background-color: transparent;
+  filter: drop-shadow(0 6px 12px rgba(15, 42, 82, 0.16));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px 12px;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.16s ease, filter 0.16s ease, opacity 0.16s ease;
+}
+
+.draggable-vehicle::before,
+.vehicle-board::before { display: none; }
+
+.draggable-vehicle:hover { transform: translateY(-3px); filter: brightness(1.03) drop-shadow(0 10px 16px rgba(15, 42, 82, 0.2)); }
+.draggable-vehicle:active { cursor: grabbing; }
+.draggable-vehicle.dragging { opacity: 0.3; }
+.draggable-vehicle.board-correct {
+  border-image-source: url('../Assets/UI/Panels/panel_gold_cream.png?v=21');
+}
+
+.board-sound-chip .ui-coin-sprite {
+  width: 38px;
+  height: 38px;
+}
+
+.big-btn .ui-coin-sprite {
+  width: 30px;
+  height: 30px;
+}
+
+.draggable-vehicle > img,
+.vehicle-board > img {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  height: calc(100% - 36px);
+  min-height: 110px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.vehicle-label-chip {
+  position: relative;
+  z-index: 2;
+  margin-top: var(--sp-2);
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 4px 18px;
+  border-radius: 999px;
+}
+
+.board-sound-chip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.board-sound-chip:hover { transform: scale(1.08); }
+.board-sound-chip svg { width: 19px; height: 19px; }
+
+/* Drag Ghost, Travelling Vehicle, Flying Star */
+.drag-ghost {
+  position: fixed;
+  width: 200px;
+  height: 155px;
+  pointer-events: none;
+  z-index: 95;
+  transform: translate(-50%, -50%) scale(1.06) rotate(-2deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 16px 22px rgba(23, 50, 86, 0.28));
+}
+
+.drag-ghost img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.travelling-vehicle {
+  position: fixed;
+  z-index: 96;
+  pointer-events: none;
+  transition: transform 0.52s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.52s ease;
+  filter: drop-shadow(0 12px 18px rgba(23, 50, 86, 0.24));
+}
+
+.floating-star {
+  position: fixed;
+  z-index: 99;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left 0.62s cubic-bezier(0.2, 0.85, 0.25, 1), top 0.62s cubic-bezier(0.15, 0.9, 0.3, 1), transform 0.62s ease, opacity 0.62s ease;
+}
+
+.floating-star svg { width: 100%; height: 100%; }
+
+/* ==================== LAND / WATER / AIR DROP ZONES ==================== */
+.drop-zones {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+}
+
+.drop-zone {
+  position: relative;
+  border: none;
+  border-radius: var(--r-lg);
+  padding: 12px 16px 18px;
+  min-height: 98px;
+  color: #FFFFFF;
+  text-shadow: 0 2px 0 rgba(15, 39, 68, 0.58);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  cursor: pointer;
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.drop-zone.land { background-image: url('../Assets/UI/Buttons/btn_land.png?v=9'); box-shadow: none; }
+.drop-zone.water { background-image: url('../Assets/UI/Buttons/btn_water.png?v=9'); box-shadow: none; }
+.drop-zone.air { background-image: url('../Assets/UI/Buttons/btn_air.png?v=9'); box-shadow: none; }
+
+.drop-zone .dz-icon {
+  display: inline-flex;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.drop-zone .dz-label {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.2vw, 23px);
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  -webkit-text-stroke: 3px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--amber);
+  filter: brightness(1.05);
+}
+
+.drop-zone.correct-flash { animation: pulseGood 0.45s ease; }
+.drop-zone.wrong-shake { animation: shakeGentle 0.36s ease; }
+
+/* ==================== CHOICE CARDS (IDENTIFY / GUESS / JOURNEY / QUIZ) ==================== */
+.options-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+}
+
+.choice-card:not(.ref-pill-choice) {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px 18px;
+  border-image-source: url('../Assets/UI/Buttons/btn_cream.png?v=18');
+  border-image-slice: 54 78 54 78 fill;
+  border-image-width: 24px 30px;
+  border-image-repeat: stretch;
+  background-color: transparent;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  cursor: pointer;
+  filter: drop-shadow(0 4px 8px rgba(15, 42, 82, 0.16));
+  transition: transform 0.14s ease, filter 0.14s ease;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+
+.choice-card:not(.ref-pill-choice):hover { transform: translateY(-4px) scale(1.03); filter: brightness(1.04) drop-shadow(0 8px 12px rgba(15, 42, 82, 0.2)); }
+.choice-card:not(.ref-pill-choice):active { transform: translateY(3px) scale(0.96); }
+.choice-card:not(.ref-pill-choice).wrong-shake { animation: shakeGentle 0.36s ease; border-image-source: url('../Assets/UI/Buttons/btn_coral.png?v=18'); color: #FFFFFF; }
+.choice-card:not(.ref-pill-choice).correct-flash { animation: pulseGood 0.45s ease; border-image-source: url('../Assets/UI/Buttons/btn_green.png?v=18'); color: #FFFFFF; }
+
+.choice-card > img {
+  height: clamp(92px, 16vh, 130px);
+  width: 92%;
+  object-fit: contain;
+}
+
+.choice-card.name-only {
+  min-height: 60px;
+  font-size: clamp(18px, 2.2vw, 22px);
+}
+
+/* ==================== JOURNEY & CLUE CARDS ==================== */
+.journey-route {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  background: #FFF7DF;
+  border: 2.5px solid var(--ref-navy);
+  border-radius: 999px;
+  padding: 6px 22px;
+  box-shadow: 0 3px 0 rgba(15, 42, 82, 0.14);
+}
+
+.route-stop {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.9vw, 18px);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.route-stop .r-icon svg { width: 34px; height: 34px; display: block; }
+.route-arrow { color: var(--coral); display: inline-flex; }
+
+.clue-card {
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF6DE 100%);
+  border: 3px solid var(--ref-navy);
+  border-radius: 20px;
+  padding: var(--sp-4) var(--sp-5);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.2vw, 22px);
+  line-height: 1.35;
+  color: var(--ref-navy);
+  box-shadow: 0 5px 0 #CFE0F2, 0 8px 14px rgba(15, 42, 82, 0.12);
+}
+
+/* ==================== MATCH BOARD ==================== */
+.match-board {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+}
+
+.match-vehicle {
+  background: url('../Assets/UI/Panels/panel_choice.png?v=15') center / 100% 100% no-repeat;
+  border: none;
+  padding: 12px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform 0.14s ease, filter 0.14s ease, opacity 0.2s ease;
+}
+
+.match-vehicle:hover { transform: translateY(-3px) scale(1.03); }
+.match-vehicle.selected { background-image: url('../Assets/UI/Panels/panel_gold.png?v=15'); transform: scale(1.05); }
+.match-vehicle.matched { opacity: 0.34; pointer-events: none; background-image: url('../Assets/UI/Panels/panel_mint.png?v=15'); }
+.match-vehicle > img { height: clamp(66px, 11vh, 88px); width: 92%; object-fit: contain; }
+.match-vehicle span { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--ink); }
+
+/* ==================== WORLD SELECTION ==================== */
+.world-grid {
+  width: min(var(--max-w), 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+}
+
+.world-card {
+  border: none;
+  padding: 16px 16px 24px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform 0.16s ease, filter 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.world-card.land { background-image: url('../Assets/UI/Panels/panel_mint.png?v=15'); }
+.world-card.water { background-image: url('../Assets/UI/Panels/panel_aqua.png?v=15'); }
+.world-card.air { background-image: url('../Assets/UI/Panels/panel_sky.png?v=15'); }
+
+.world-card:hover { transform: translateY(-5px) scale(1.02); filter: brightness(1.04); }
+.world-card:active { transform: translateY(3px) scale(0.97); }
+
+.world-card-header {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  padding: 6px 8px 8px;
+}
+
+.world-card.land .world-card-header,
+.world-card.water .world-card-header,
+.world-card.air .world-card-header { background: transparent; }
+
+.world-card-scene {
+  height: clamp(128px, 19vh, 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-2);
+  background: transparent !important;
+}
+
+.world-card-scene img {
+  max-height: 92%;
+  max-width: 92%;
+  object-fit: contain;
+}
+
+.world-card-body {
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.world-count-badge {
+  display: inline-block;
+  margin-top: var(--sp-2);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.world-card.land .world-count-badge { background: var(--emerald-soft); }
+.world-card.water .world-count-badge { background: var(--ocean-soft); }
+.world-card.air .world-count-badge { background: var(--sky-soft); }
+
+/* ==================== LEVEL SELECTION (REFERENCE BLUE-FRAMED CREAM BOARD + PASTEL CARDS) ==================== */
+.level-board-shell {
+  width: min(var(--max-w), 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.level-tab-pill {
+  margin-bottom: -22px;
+  min-width: 240px;
+}
+
+.level-board-frame {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 6px 10px;
+}
+
+.level-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.level-card {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  padding: 16px 16px 20px;
+  min-height: 138px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: var(--ref-navy);
+  cursor: pointer;
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: none;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.level-card.row-focus {
+  filter: saturate(1.06);
+}
+
+.level-card:hover:not(.locked) { transform: translateY(-5px) scale(1.04); filter: brightness(1.05); }
+.level-card:active:not(.locked) { transform: translateY(2px) scale(0.96); }
+.level-card.locked {
+  color: #4A607D;
+  cursor: not-allowed;
+  opacity: 0.88;
+}
+
+.level-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ref-navy);
+  -webkit-text-stroke: 3.5px #FFFFFF;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 rgba(15, 42, 82, 0.18);
+}
+
+.level-name {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ref-navy);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
+  paint-order: stroke fill;
+  text-shadow: none;
+}
+
+.level-card.locked .level-num,
+.level-card.locked .level-name {
+  color: #4B607B;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.level-stars { display: inline-flex; align-items: center; gap: 2px; }
+.star-svg { display: inline-flex; }
+.star-svg svg { width: 20px; height: 20px; }
+
+/* Companion Strip */
+.toby-strip {
+  width: min(var(--max-w), 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+
+.toby-strip-bubble {
+  background: linear-gradient(180deg, #FFFDF6 0%, #FFF3D4 100%);
+  border: 3.5px solid var(--ref-navy);
+  border-radius: 22px;
+  padding: 12px 24px;
+  margin-bottom: 44px;
+  max-width: 440px;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 700;
+  color: var(--ref-navy);
+  box-shadow: 0 5px 0 rgba(15, 42, 82, 0.18);
+}
+
+/* ==================== EXPLORE WORLD ==================== */
+.explore-stage {
+  width: min(var(--max-w), 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.explore-showcase {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--sp-5);
+}
+
+.explore-vehicle-big {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  text-align: center;
+}
+
+.explore-vehicle-big > img {
+  height: clamp(136px, 23vh, 190px);
+  width: 92%;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.explore-vehicle-big h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 28px); color: var(--ink); }
+.explore-vehicle-big p { font-size: clamp(14px, 1.8vw, 16px); font-weight: 700; color: var(--ink-muted); max-width: 440px; }
+
+.explore-strip {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+
+.strip-thumb {
+  width: clamp(92px, 14vw, 120px);
+  background: url('../Assets/UI/Panels/panel_choice.png?v=15') center / 100% 100% no-repeat;
+  border: none;
+  padding: 10px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.strip-thumb:hover { transform: translateY(-3px) scale(1.04); }
+.strip-thumb.active { background-image: url('../Assets/UI/Panels/panel_gold.png?v=15'); transform: translateY(-4px) scale(1.05); }
+.strip-thumb > img { height: 54px; width: 90%; object-fit: contain; }
+.strip-thumb span { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--ink); }
+
+/* ==================== REWARDS / COLLECTION BOOK ==================== */
+.rewards-board-shell {
+  width: min(var(--max-w), 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rewards-board-frame {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: 28px 8px 10px;
+}
+
+.rewards-hero-strip {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+
+.rewards-hero-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFF7DF;
+  border: 2.5px solid var(--ref-navy);
+  border-radius: 999px;
+  padding: 4px 16px 4px 6px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ref-navy);
+}
+
+.rewards-hero-item strong {
+  font-size: 18px;
+  color: var(--ref-blue);
+}
+
+.rewards-hero-item .ui-deco-flag {
+  width: 38px;
+  height: 38px;
+}
+
+.rewards-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+}
+
+.collection-col {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 14px;
+  border-image-slice: 46 fill;
+  border-image-width: 24px;
+  border-image-repeat: stretch;
+  padding: 4px 6px 6px;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.collection-col.land { border-image-source: url('../Assets/UI/level_cards/card_mint.png?v=18'); }
+.collection-col.water { border-image-source: url('../Assets/UI/level_cards/card_aqua.png?v=18'); }
+.collection-col.air { border-image-source: url('../Assets/UI/level_cards/card_sky.png?v=18'); }
+
+.collection-col-head {
+  padding: 0 4px 6px;
+  text-align: center;
+  color: var(--ref-navy);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.collection-col.land .collection-col-head,
+.collection-col.water .collection-col-head,
+.collection-col.air .collection-col-head { background: transparent; }
+
+.collection-items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 2px;
+}
+
+.coll-tile {
+  background: rgba(255, 253, 246, 0.94);
+  border: 2.5px solid var(--ref-navy);
+  border-radius: 12px;
+  padding: 5px 4px;
+  text-align: center;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.coll-tile.unlocked { cursor: pointer; background: linear-gradient(180deg, #FFFFFF 0%, #FFF4CD 100%); }
+.coll-tile.unlocked:hover { transform: scale(1.05); filter: brightness(1.04); }
+.coll-tile.locked { background: rgba(226, 234, 244, 0.85); border-color: #7D93AE; cursor: not-allowed; }
+.coll-tile.locked > img { filter: grayscale(1) opacity(0.24); }
+.coll-tile > img { height: 42px; width: 92%; object-fit: contain; }
+.coll-tile span { display: block; font-family: var(--font-display); font-size: 11.5px; font-weight: 700; color: var(--ref-navy); margin-top: 1px; }
+
+.badges-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+.badge-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #E8F0F8;
+  border: 2.5px solid #8DA4BF;
+  border-radius: 16px;
+  padding: 6px 14px 6px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.badge-chip.earned {
+  background: linear-gradient(180deg, #FFFDF4 0%, #FFEBA8 100%);
+  border-color: var(--ref-navy);
+  color: var(--ref-navy);
+}
+
+.badge-title-txt { font-family: var(--font-display); font-size: 14px; }
+.badge-desc-txt { font-size: 11px; font-weight: 700; opacity: 0.82; }
+.badge-chip .b-icon { display: inline-flex; align-items: center; flex-shrink: 0; }
+
+/* ==================== FEEDBACK / SETTINGS / COMPLETE MODALS ==================== */
+.feedback-overlay,
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 50, 86, 0.38);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  z-index: 70;
+}
+
+.feedback-card,
+.modal-card {
+  position: relative;
+  width: min(560px, 100%);
+  padding: 14px 20px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  animation: popIn 0.22s ease;
+}
+
+.fb-close-btn {
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  width: 52px;
+  height: 52px;
+  z-index: 6;
+}
+
+.feedback-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+  color: var(--ref-navy);
+}
+
+.feedback-card.success .feedback-title {
+  color: #0E8F43;
+  -webkit-text-stroke: 3.5px #FFFFFF;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 rgba(15, 42, 82, 0.18);
+}
+.feedback-card.hint .feedback-title { color: var(--coral-deep); }
+
+.feedback-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--sp-4);
+  width: 100%;
+}
+
+.fb-vehicle-board {
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.feedback-body img.fb-vehicle { height: 112px; max-width: 190px; object-fit: contain; }
+.feedback-msg { font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+
+.complete-card {
+  width: min(600px, 100%);
+  padding: 18px 24px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  animation: popIn 0.26s ease;
+}
+
+.complete-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4.5vw, 40px);
+  color: var(--ref-navy);
+  -webkit-text-stroke: 3.5px #FFFFFF;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 rgba(15, 42, 82, 0.2);
+}
+.complete-stars { display: inline-flex; gap: var(--sp-2); }
+.complete-stars .star-svg svg { width: 46px; height: 46px; }
+.complete-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); }
+
+.setting-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 12px 20px 16px;
+  background: url('../Assets/UI/Panels/panel_choice.png?v=15') center / 100% 100% no-repeat;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.setting-label { display: inline-flex; align-items: center; gap: var(--sp-2); }
+
+.toggle-btn {
+  padding: 3px 12px 6px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 6px 16px;
+  border-image-slice: 54 78 54 78 fill;
+  border-image-width: 22px 28px;
+  border-image-repeat: stretch;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  -webkit-text-stroke: 2px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 0 #0F2A52;
+  cursor: pointer;
+  min-width: 82px;
+  transition: transform 0.13s ease, filter 0.13s ease;
+}
+
+.toggle-btn:hover { transform: translateY(-1px) scale(1.04); filter: brightness(1.06); }
+.toggle-btn:active { transform: translateY(2px) scale(0.95); }
+.toggle-btn.on { border-image-source: url('../Assets/UI/Buttons/btn_green.png?v=18'); }
+.toggle-btn.off { border-image-source: url('../Assets/UI/Buttons/btn_coral.png?v=18'); }
+
+/* ==================== GENTLE VEHICLE ANIMATIONS ==================== */
+.anim-drive { animation: vehDrive 1.9s ease-in-out infinite; }
+.anim-chug { animation: vehChug 1.2s ease-in-out infinite; }
+.anim-float { animation: vehFloat 2.8s ease-in-out infinite; }
+.anim-sail { animation: vehSail 3.2s ease-in-out infinite; }
+.anim-dive { animation: vehDive 3s ease-in-out infinite; }
+.anim-fly { animation: vehFly 2.6s ease-in-out infinite; }
+.anim-hover { animation: vehHover 1.8s ease-in-out infinite; }
+.anim-balloon { animation: vehBalloon 3.4s ease-in-out infinite; }
+.anim-glide { animation: vehGlide 3.2s ease-in-out infinite; }
+
+@keyframes vehDrive { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes vehChug { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+@keyframes vehFloat { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+@keyframes vehSail { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px) translateY(-3px); } }
+@keyframes vehDive { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@keyframes vehFly { 0%, 100% { transform: translate(0, 0) rotate(-1deg); } 50% { transform: translate(4px, -5px) rotate(1deg); } }
+@keyframes vehHover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes vehBalloon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes vehGlide { 0%, 100% { transform: translate(-4px, 0) rotate(-1.5deg); } 50% { transform: translate(4px, -4px) rotate(1.5deg); } }
+
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes pulseGood { 0% { transform: scale(1); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes shakeGentle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+
+/* Tablets & Small Laptops */
+@media (max-width: 860px) {
+  .toby-actor,
+  .toby-actor.toby-lg,
+  .toby-actor.toby-md,
+  .toby-actor.toby-sm {
+    width: 220px;
+    height: 254px;
+  }
+  .level-grid { grid-template-columns: repeat(3, 1fr); }
+  .world-grid { grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+  .rewards-grid { grid-template-columns: repeat(2, 1fr); }
+  .play-stage, .explore-showcase { gap: var(--sp-3); }
+  .identify-grid { grid-template-columns: 1fr; padding-right: 0; }
+  .identify-right-col { padding-right: 0; }
+}
+
+/* Modal & Complete Toby sizing */
+.feedback-card .toby-actor.toby-fb {
+  width: clamp(144px, 20vw, 186px);
+  height: clamp(168px, 24vw, 216px);
+}
+
+.complete-card .toby-actor {
+  width: clamp(164px, 24vw, 218px);
+  height: clamp(192px, 28vw, 250px);
+}
+
+/* Mobile Phones */
+@media (max-width: 640px) {
+  .screen-root {
+    justify-content: flex-start;
+    padding: var(--sp-3);
+    gap: var(--sp-3);
+  }
+
+  .top-bar {
+    grid-template-columns: auto 1fr;
+    border-width: 6px 12px;
+    border-image-width: 16px 20px;
+    padding: 2px 6px 4px;
+    gap: 6px;
+  }
+  .banner-title {
+    grid-column: 1 / -1;
+    order: 3;
+    white-space: normal;
+    min-height: 36px;
+    padding: 3px 12px 5px;
+    font-size: 14px;
+  }
+  .top-bar-left,
+  .top-bar-right { gap: 4px; }
+  .top-bar-right { justify-content: flex-end; }
+  .top-bar .progress-pill { display: none; }
+  .icon-btn { width: 38px; height: 38px; }
+  .ui-coin-sprite { width: 38px; height: 38px; }
+  .star-pill { padding: 1px 8px 3px; font-size: 15px; border-width: 4px 10px; border-image-width: 16px 20px; }
+  .star-pill .ui-star-sprite { width: 20px; height: 20px; }
+  .home-progress-mini { width: 76px; height: 11px; }
+  .home-progress-text { font-size: 12.5px; }
+  .toby-actor,
+  .toby-actor.toby-lg,
+  .toby-actor.toby-md,
+  .toby-actor.toby-sm {
+    width: 164px;
+    height: 190px;
+  }
+  .logo-badge {
+    min-width: 0;
+    width: 100%;
+    padding: 16px 24px 20px;
+  }
+  .star-pill { padding: 4px 12px; font-size: 16px; }
+
+  .hero-stage {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-2);
+  }
+  .hero-vehicle-board {
+    flex: 0 1 calc(33% - 8px);
+    padding: var(--sp-2);
+  }
+
+  .play-stage,
+  .explore-showcase {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .vehicle-stage,
+  .clue-card,
+  .explore-vehicle-big {
+    width: 100%;
+    max-width: none;
+  }
+
+  .toby-dock {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    gap: var(--sp-3);
+  }
+  .toby-speech { text-align: left; }
+  .toby-speech::after { display: none; }
+
+  .drop-zones { gap: var(--sp-2); }
+  .drop-zone {
+    flex-direction: column;
+    padding: var(--sp-2);
+    min-height: 82px;
+    gap: var(--sp-1);
+  }
+  .drop-zone .dz-label { font-size: 15px; }
+
+  .options-row { gap: var(--sp-2); }
+  .choice-card { padding: var(--sp-2); }
+  .choice-card img { height: 78px; }
+
+  .match-board { grid-template-columns: repeat(2, 1fr); gap: var(--sp-2); }
+  .world-grid { grid-template-columns: 1fr; max-width: 380px; }
+  .level-board-frame { grid-template-columns: 1fr; }
+  .level-side-arrow { display: none; }
+  .level-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-2); }
+  .rewards-grid { grid-template-columns: 1fr; }
+  .q-footer-bar { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .q-dots { grid-column: 1 / -1; order: 3; }
+  .fb-close-btn { top: -22px; right: -18px; width: 44px; height: 44px; }
+  .home-status-bar { justify-content: center; }
+  .logo-parade img { height: 34px; }
+  .splash-flag-deco { display: none; }
+
+  .toby-strip { align-items: center; }
+  .toby-strip-bubble { margin-bottom: 0; }
+  .big-btn { padding: 6px 14px 9px; font-size: 16px; min-width: 140px; }
+  .toby-tap-badge { top: -8px; right: 2px; font-size: 10px; padding: 2px 8px; }
+  .splash-wrap { gap: 10px; }
+  .level-card { padding: 14px 12px 18px; min-height: 124px; }
+  .level-name { font-size: 11.5px; }
+}
+
+
+/* ============================================================================
+   TRANSPORT WORLD — STYLIZED 3D CARTOON GAME THEME (v22)
+   Razor-sharp vector gloss, sunlit 3D worlds, zero flat UI, zero 9-slice seams
+   ============================================================================ */
+
+/* --- 1. Sunlit 3D Cartoon World Backgrounds + Soft Readability Scrim --- */
+.world-splash .bg-layer {
+  background-color: #54BDF5;
+  background-image: url('../Assets/Environments/splash_bg.jpg?v=57');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.world-land .bg-layer {
+  background-color: #5AD696;
+  background-image: url('../Assets/Environments/LandWorld/land_bg.jpg?v=49');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.world-water .bg-layer {
+  background-color: #36C8DB;
+  background-image: url('../Assets/Environments/WaterWorld/water_bg.jpg?v=49');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.world-air .bg-layer {
+  background-color: #69C2FA;
+  background-image: url('../Assets/Environments/AirWorld/air_bg.jpg?v=49');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.bg-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(255, 250, 224, 0.22) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, rgba(16, 62, 118, 0.08) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(12, 42, 78, 0.22) 100%);
+}
+
+.world-fx-canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.55;
+}
+
+/* --- 2. Compact Balanced Screen Spacing (Zero awkward scroll at 1280x800) --- */
+.screen-root {
+  gap: 12px;
+  padding: clamp(10px, 1.8vw, 18px) clamp(12px, 2.2vw, 24px);
+}
+
+/* --- 3. Stylized 3D Glossy Panels (No blurry borders, zero nails/holes) --- */
+.ref-panel-blue {
+  border: 4px solid #0F2A52;
+  border-image: none;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, #FFFDF5 0%, #FFF4D8 100%);
+  box-shadow:
+    inset 0 0 0 4px #45A4FF,
+    inset 0 7px 0 4px rgba(255, 255, 255, 0.72),
+    0 8px 0 #1C66C4,
+    0 14px 26px rgba(15, 42, 82, 0.28);
+  filter: none;
+}
+
+.ref-panel-gold {
+  border: 4px solid #0F2A52;
+  border-image: none;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #FFFDF4 0%, #FFECA8 100%);
+  box-shadow:
+    inset 0 0 0 4px #FFD142,
+    inset 0 7px 0 4px rgba(255, 255, 255, 0.72),
+    0 8px 0 #CE8406,
+    0 18px 34px rgba(15, 42, 82, 0.34);
+  filter: none;
+}
+
+.ref-hud-cream,
+.top-bar {
+  border: 3.5px solid #0F2A52;
+  border-image: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF3D4 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.9),
+    0 5px 0 #1D5EA8,
+    0 10px 20px rgba(15, 42, 82, 0.22);
+  padding: 6px 14px;
+  filter: none;
+}
+
+.ref-tab-pill,
+.banner-title {
+  position: relative;
+  overflow: hidden;
+  border: 3.5px solid #0F2A52;
+  border-image: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5BB8FF 0%, #2482F0 58%, #1864CA 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.55),
+    0 4px 0 #10428A,
+    0 8px 16px rgba(15, 42, 82, 0.22);
+  padding: 6px 26px;
+  min-height: 44px;
+  filter: none;
+  color: #FFFFFF;
+  -webkit-text-stroke: 3px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+}
+
+.ref-tab-pill::before,
+.banner-title::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 14px;
+  right: 14px;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* --- 4. Radiant Entrance Crest (ZERO vehicles stacked on top!) --- */
+.splash-wrap {
+  gap: 12px;
+}
+
+.logo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+}
+
+.logo-glow {
+  position: absolute;
+  width: min(640px, 94vw);
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 238, 128, 0.68) 0%, rgba(255, 214, 72, 0.28) 42%, rgba(255, 214, 72, 0) 74%);
+  pointer-events: none;
+  z-index: 0;
+  animation: sunPulse 4s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.logo-badge.ref-banner-title {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border: 4.5px solid #0F2A52;
+  border-image: none;
+  border-radius: 38px;
+  background:
+    radial-gradient(ellipse at 50% 10%, #FFFFFF 0%, #FFF9E2 58%, #FFE9A4 100%);
+  box-shadow:
+    inset 0 0 0 5px #FFD142,
+    inset 0 10px 0 4px rgba(255, 255, 255, 0.82),
+    0 9px 0 #1C62B8,
+    0 16px 32px rgba(15, 42, 82, 0.34);
+  padding: 14px clamp(30px, 6vw, 62px) 16px;
+  min-width: min(520px, 90vw);
+  filter: none;
+}
+
+.logo-badge.ref-banner-title::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 24px;
+  right: 24px;
+  height: 30%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.logo-title {
+  position: relative;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.02;
+  letter-spacing: 0.5px;
+  color: #0F2A52;
+  -webkit-text-stroke: 4px #FFFFFF;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 rgba(15, 42, 82, 0.18);
+}
+
+.logo-title span {
+  color: #167EF5;
+  -webkit-text-stroke: 4px #FFFFFF;
+  paint-order: stroke fill;
+}
+
+.logo-sub {
+  position: relative;
+  margin-top: 8px;
+  background: linear-gradient(180deg, #FFE46B 0%, #FFB824 100%);
+  border: 3px solid #0F2A52;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 3px 0 #C47A06;
+  color: #0F2A52;
+  font-size: clamp(11.5px, 1.4vw, 14px);
+  padding: 3px 18px;
+  letter-spacing: 1.4px;
+}
+
+/* --- 5. Stylized Colorful World Portal Boards (Splash & Home) --- */
+.hero-stage {
+  gap: 14px;
+  padding: 2px 0;
+  align-items: flex-end;
+}
+
+.home-wrap .toby-actor.toby-lg,
+.splash-wrap .toby-actor.toby-lg {
+  width: clamp(164px, 20vw, 232px);
+  height: clamp(190px, 23vw, 266px);
+}
+
+.hero-vehicle-board {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #0F2A52;
+  border-image: none;
+  border-radius: 26px;
+  padding: 12px 14px 12px;
+  max-width: 218px;
+  aspect-ratio: 4 / 3.1;
+  background:
+    radial-gradient(ellipse at 50% 44%, #FFFFFF 0%, #FFF9E6 66%, #FFEEC2 100%);
+  box-shadow:
+    inset 0 0 0 4px #45A4FF,
+    inset 0 7px 0 3px rgba(255, 255, 255, 0.8),
+    0 7px 0 #1B64BD,
+    0 12px 22px rgba(15, 42, 82, 0.28);
+  filter: none;
+  transition: transform 0.16s cubic-bezier(0.2, 1.4, 0.3, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.hero-vehicle-board.world-tile-land {
+  background: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #EEFFF5 68%, #C9F5DD 100%);
+  box-shadow:
+    inset 0 0 0 4.5px #22C978,
+    inset 0 7px 0 3px rgba(255, 255, 255, 0.78),
+    0 7px 0 #0F8B4E,
+    0 12px 22px rgba(15, 42, 82, 0.28);
+}
+
+.hero-vehicle-board.world-tile-water {
+  background: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #ECFBFF 68%, #C4EEFC 100%);
+  box-shadow:
+    inset 0 0 0 4.5px #1AB0E6,
+    inset 0 7px 0 3px rgba(255, 255, 255, 0.78),
+    0 7px 0 #0B6F9C,
+    0 12px 22px rgba(15, 42, 82, 0.28);
+}
+
+.hero-vehicle-board.world-tile-air {
+  background: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #F2F6FF 68%, #D9E5FF 100%);
+  box-shadow:
+    inset 0 0 0 4.5px #6E7AF7,
+    inset 0 7px 0 3px rgba(255, 255, 255, 0.78),
+    0 7px 0 #3E46B8,
+    0 12px 22px rgba(15, 42, 82, 0.28);
+}
+
+.hero-vehicle-board:hover {
+  transform: translateY(-7px) scale(1.04);
+  filter: brightness(1.04);
+}
+
+.hero-vehicle-board:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+.hero-cat-pill {
+  padding: 2px 16px;
+  font-size: 13px;
+  border: 2.5px solid #0F2A52;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.48), 0 2px 0 #0F2A52;
+  -webkit-text-stroke: 2px #0F2A52;
+  paint-order: stroke fill;
+}
+
+.hero-cat-pill.land { background: linear-gradient(180deg, #32DB87 0%, #16A35E 100%); }
+.hero-cat-pill.water { background: linear-gradient(180deg, #38C9F5 0%, #0E87B8 100%); }
+.hero-cat-pill.air { background: linear-gradient(180deg, #919BFF 0%, #5863E5 100%); }
+
+/* --- 6. Home Control Dock (Neatly arranged PLAY/LEARN + REWARDS/SETTINGS) --- */
+.home-control-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px 16px;
+  border: 3.5px solid #0F2A52;
+  border-radius: 30px;
+  background: rgba(255, 252, 240, 0.86);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.9),
+    0 6px 0 rgba(15, 42, 82, 0.24),
+    0 12px 26px rgba(15, 42, 82, 0.24);
+}
+
+.home-sound-btn.is-muted {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+/* --- 7. Razor-Sharp Candy-Glossy 3D Buttons (Zero 9-slice seams!) --- */
+.big-btn,
+.ref-btn,
+.round-tile-btn,
+.choice-card.ref-pill-choice,
+.drop-zone,
+.toggle-btn,
+.star-pill,
+.progress-pill {
+  position: relative;
+  overflow: hidden;
+  border-image: none;
+  filter: none;
+  border-style: solid;
+  border-color: #0F2A52;
+  border-radius: 999px;
+}
+
+.big-btn,
+.ref-btn {
+  border-width: 3.5px;
+  padding: 10px 30px 12px;
+  min-width: 186px;
+  font-size: clamp(19px, 2.2vw, 24px);
+  color: #FFFFFF;
+  -webkit-text-stroke: 3px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+  transition: transform 0.13s ease, box-shadow 0.13s ease, filter 0.13s ease;
+}
+
+.big-btn::before,
+.ref-btn::before,
+.round-tile-btn::before,
+.drop-zone::before,
+.choice-card.ref-pill-choice::before,
+.toggle-btn::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  right: 12px;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.btn-play {
+  background: linear-gradient(180deg, #4FE888 0%, #1DC460 55%, #129E4B 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), 0 6px 0 #0B6B33, 0 11px 20px rgba(15, 42, 82, 0.28);
+}
+
+.btn-blue {
+  background: linear-gradient(180deg, #64C2FF 0%, #2684F2 55%, #1862C8 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), 0 6px 0 #10408A, 0 11px 20px rgba(15, 42, 82, 0.28);
+}
+
+.btn-blue:hover:not(:disabled) {
+  background: linear-gradient(180deg, #7FD0FF 0%, #3796FF 55%, #1F72DC 100%);
+}
+
+.btn-sun,
+.ref-btn-yellow {
+  background: linear-gradient(180deg, #FFF080 0%, #FFC933 58%, #F09C14 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.7), 0 5px 0 #B86F05, 0 9px 16px rgba(15, 42, 82, 0.22);
+  color: #0F2A52;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.btn-coral {
+  background: linear-gradient(180deg, #FF8E76 0%, #F05A40 58%, #C93A22 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 6px 0 #8F2513, 0 10px 18px rgba(15, 42, 82, 0.25);
+}
+
+.btn-lavender {
+  background: linear-gradient(180deg, #AC94FF 0%, #7658EB 58%, #5437C7 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 6px 0 #382192, 0 10px 18px rgba(15, 42, 82, 0.25);
+}
+
+.big-btn:hover:not(:disabled),
+.ref-btn:hover:not(:disabled),
+.round-tile-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  filter: brightness(1.06);
+}
+
+.big-btn:active:not(:disabled),
+.ref-btn:active:not(:disabled),
+.round-tile-btn:active {
+  transform: translateY(4px) scale(0.98);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 2px 0 #0F2A52, 0 4px 8px rgba(15, 42, 82, 0.22) !important;
+}
+
+.big-btn:disabled,
+.ref-btn:disabled {
+  background: linear-gradient(180deg, #E2EAF2 0%, #C0CEDA 100%);
+  box-shadow: 0 4px 0 #7E92A8;
+  color: #4D627D;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Joyful shimmer sweep on main PLAY / START ADVENTURE CTA */
+.btn-cta-shine::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: -20%;
+  left: -45%;
+  width: 34%;
+  height: 140%;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.52) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-18deg);
+  animation: ctaShimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ctaShimmer {
+  0%, 62% { left: -45%; }
+  100% { left: 135%; }
+}
+
+.round-tile-btn {
+  border-width: 3px;
+  padding: 7px 22px 9px;
+  min-width: 162px;
+  justify-content: center;
+  font-size: 16.5px;
+  transition: transform 0.13s ease, box-shadow 0.13s ease, filter 0.13s ease;
+}
+
+.btn-gold-tile {
+  background: linear-gradient(180deg, #FFF2A6 0%, #FFD44A 62%, #F3AD1A 100%);
+  color: #0F2A52;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.72), 0 5px 0 #B87106, 0 8px 14px rgba(15, 42, 82, 0.2);
+}
+
+.btn-sky-tile {
+  background: linear-gradient(180deg, #E2F2FF 0%, #B4DBFF 62%, #88C0FA 100%);
+  color: #0F2A52;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.75), 0 5px 0 #2E6FBD, 0 8px 14px rgba(15, 42, 82, 0.2);
+}
+
+.star-pill {
+  border-width: 3px;
+  padding: 3px 16px 4px 10px;
+  background: linear-gradient(180deg, #FFF085 0%, #FFC833 65%, #F2A016 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.72), 0 3px 0 #B56E04;
+  color: #0F2A52;
+}
+
+.progress-pill {
+  border-width: 3px;
+  padding: 4px 14px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF5FF 100%);
+  box-shadow: inset 0 2px 0 #FFFFFF, 0 3px 0 #7AA4D6;
+  color: #0F2A52;
+}
+
+/* --- 8. Crisp Stylized Vehicle & Question Boards (Zero Nails, Zero Scroll) --- */
+.ref-vehicle-well,
+.draggable-vehicle,
+.vehicle-board {
+  border: 4px solid #0F2A52;
+  border-image: none;
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 50% 45%, #FFFFFF 0%, #F4FAFF 58%, #DCF0FF 100%);
+  box-shadow:
+    inset 0 0 0 4px #52ADFF,
+    inset 0 7px 0 3px rgba(255, 255, 255, 0.85),
+    0 7px 0 #1E66BF,
+    0 12px 22px rgba(15, 42, 82, 0.2);
+  filter: none;
+}
+
+.draggable-vehicle.board-correct {
+  background: radial-gradient(ellipse at 50% 45%, #FFFFFF 0%, #FFFCE8 60%, #FFEFA6 100%);
+  box-shadow:
+    inset 0 0 0 4px #FFD142,
+    inset 0 7px 0 3px rgba(255, 255, 255, 0.85),
+    0 7px 0 #C47D06,
+    0 12px 22px rgba(15, 42, 82, 0.24);
+}
+
+.identify-vehicle-well {
+  min-height: clamp(204px, 28vh, 248px);
+  padding: 12px 14px;
+}
+
+.identify-vehicle-well > img {
+  height: clamp(164px, 23vh, 206px);
+}
+
+.question-shell {
+  padding: 18px 22px 14px;
+  gap: 10px;
+}
+
+.identify-shell {
+  padding-top: 18px;
+}
+
+.identify-grid {
+  gap: 18px;
+}
+
+.question-bar-inline,
+.identify-q,
+.clue-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF5D8 100%);
+  border: 3.5px solid #0F2A52;
+  border-radius: 20px;
+  padding: 10px 18px;
+  color: #0F2A52;
+  box-shadow:
+    inset 0 3px 0 #FFFFFF,
+    0 5px 0 #D8A21C,
+    0 8px 14px rgba(15, 42, 82, 0.14);
+}
+
+.choice-card.ref-pill-choice {
+  border-width: 3.5px;
+  min-height: 54px;
+  padding: 6px 14px 8px 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF4D6 100%);
+  box-shadow:
+    inset 0 3px 0 #FFFFFF,
+    0 5px 0 #9BB4CE,
+    0 8px 14px rgba(15, 42, 82, 0.14);
+  color: #0F2A52;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
+.choice-card.ref-pill-choice:hover:not(.correct-flash):not(.wrong-shake) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E6F4FF 100%);
+  box-shadow:
+    inset 0 3px 0 #FFFFFF,
+    0 6px 0 #3D8BE0,
+    0 10px 18px rgba(15, 42, 82, 0.2);
+}
+
+.choice-card.ref-pill-choice.correct-flash,
+.choice-card.ref-pill-choice.selected {
+  background: linear-gradient(180deg, #4FE888 0%, #1DC460 58%, #129E4B 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #0B6B33;
+  color: #FFFFFF;
+  -webkit-text-stroke: 2.5px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+}
+
+.choice-card.ref-pill-choice.wrong-shake {
+  background: linear-gradient(180deg, #FF8E76 0%, #F05A40 58%, #C93A22 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 5px 0 #8F2513;
+  color: #FFFFFF;
+  -webkit-text-stroke: 2.5px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+}
+
+.choice-card:not(.ref-pill-choice) {
+  border: 3.5px solid #0F2A52;
+  border-image: none;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF6DC 100%);
+  box-shadow:
+    inset 0 3px 0 #FFFFFF,
+    0 6px 0 #9AB4CF,
+    0 9px 16px rgba(15, 42, 82, 0.16);
+  padding: 10px 12px 12px;
+  filter: none;
+}
+
+.choice-card:not(.ref-pill-choice).correct-flash {
+  background: linear-gradient(180deg, #4FE888 0%, #1DC460 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), 0 6px 0 #0B6B33;
+  color: #FFFFFF;
+  -webkit-text-stroke: 2px #0F2A52;
+  paint-order: stroke fill;
+}
+
+.choice-card:not(.ref-pill-choice).wrong-shake {
+  background: linear-gradient(180deg, #FF8E76 0%, #F05A40 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 6px 0 #8F2513;
+  color: #FFFFFF;
+}
+
+.q-hint-btn {
+  border-width: 3px;
+  min-width: 118px;
+  padding: 5px 16px 6px;
+  font-size: 16px;
+}
+
+.drop-zone {
+  border-width: 3.5px;
+  border-radius: 24px;
+  min-height: 82px;
+  padding: 10px 14px 12px;
+  background-image: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.drop-zone.land {
+  background: linear-gradient(180deg, #46E090 0%, #19B266 58%, #0E8B4D 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 6px 0 #096136, 0 10px 18px rgba(15, 42, 82, 0.22);
+}
+
+.drop-zone.water {
+  background: linear-gradient(180deg, #4FD5FA 0%, #129FD4 58%, #0A78A8 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 6px 0 #065578, 0 10px 18px rgba(15, 42, 82, 0.22);
+}
+
+.drop-zone.air {
+  background: linear-gradient(180deg, #9EA7FF 0%, #646EEB 58%, #474FC9 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 6px 0 #2D3396, 0 10px 18px rgba(15, 42, 82, 0.22);
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  transform: translateY(-4px) scale(1.03);
+  filter: brightness(1.06);
+}
+
+.drop-zone:active {
+  transform: translateY(3px) scale(0.98);
+}
+
+.toggle-btn {
+  border-width: 3px;
+  padding: 5px 16px 6px;
+}
+
+.toggle-btn.on {
+  background: linear-gradient(180deg, #4FE888 0%, #1DC460 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 4px 0 #0B6B33;
+}
+
+.toggle-btn.off {
+  background: linear-gradient(180deg, #FF8E76 0%, #F05A40 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 4px 0 #8F2513;
+}
+
+/* --- 9. Crisp Candy-Pastel 3D Level Cards & World / Collection Cards --- */
+.level-board-frame {
+  padding: 24px 18px 14px;
+}
+
+.level-card {
+  position: relative;
+  overflow: hidden;
+  border: 3.5px solid #0F2A52;
+  border-radius: 22px;
+  background-image: none !important;
+  padding: 10px 10px 12px;
+  min-height: 120px;
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.72), 0 6px 0 #2D5C92, 0 10px 16px rgba(15, 42, 82, 0.16);
+}
+
+.level-card::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  right: 10px;
+  height: 30%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.level-card[data-level="1"],
+.level-card[data-level="2"],
+.level-card[data-level="8"] {
+  background: linear-gradient(180deg, #C7FBE0 0%, #86E6B7 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.72), 0 6px 0 #1C9B60, 0 9px 14px rgba(15, 42, 82, 0.14);
+}
+
+.level-card[data-level="3"] {
+  background: linear-gradient(180deg, #CAF4FF 0%, #83DCFA 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.72), 0 6px 0 #1086B5, 0 9px 14px rgba(15, 42, 82, 0.14);
+}
+
+.level-card[data-level="4"],
+.level-card[data-level="9"] {
+  background: linear-gradient(180deg, #D9EAFF 0%, #9BC4FF 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.72), 0 6px 0 #2664BA, 0 9px 14px rgba(15, 42, 82, 0.14);
+}
+
+.level-card[data-level="5"],
+.level-card[data-level="10"] {
+  background: linear-gradient(180deg, #FFF3B0 0%, #FFD44A 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.78), 0 6px 0 #C47F08, 0 9px 14px rgba(15, 42, 82, 0.16);
+}
+
+.level-card[data-level="6"] {
+  background: linear-gradient(180deg, #FFDED6 0%, #FFA794 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.72), 0 6px 0 #C9482E, 0 9px 14px rgba(15, 42, 82, 0.14);
+}
+
+.level-card[data-level="7"] {
+  background: linear-gradient(180deg, #EDE0FF 0%, #C4A8FF 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.72), 0 6px 0 #6642BD, 0 9px 14px rgba(15, 42, 82, 0.14);
+}
+
+.level-card.locked {
+  background: linear-gradient(180deg, #E6EDF5 0%, #C4D2E0 100%) !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.65), 0 5px 0 #7E92A8 !important;
+}
+
+.world-card,
+.collection-col {
+  border: 4px solid #0F2A52;
+  border-image: none;
+  border-radius: 26px;
+  background-image: none;
+  padding: 14px 14px 16px;
+}
+
+.world-card.land,
+.collection-col.land {
+  background: linear-gradient(180deg, #DCFFEC 0%, #A8F0C9 100%);
+  box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.75), 0 7px 0 #15945A, 0 12px 22px rgba(15, 42, 82, 0.22);
+}
+
+.world-card.water,
+.collection-col.water {
+  background: linear-gradient(180deg, #DAF7FF 0%, #A0E5FA 100%);
+  box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.75), 0 7px 0 #0D82B0, 0 12px 22px rgba(15, 42, 82, 0.22);
+}
+
+.world-card.air,
+.collection-col.air {
+  background: linear-gradient(180deg, #E6EEFF 0%, #BBD2FF 100%);
+  box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.75), 0 7px 0 #3164BA, 0 12px 22px rgba(15, 42, 82, 0.22);
+}
+
+.strip-thumb {
+  border: 3px solid #0F2A52;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF3D4 100%);
+  box-shadow: inset 0 3px 0 #FFFFFF, 0 4px 0 #8BAAC9;
+  padding: 8px 8px 10px;
+}
+
+.strip-thumb.active {
+  background: linear-gradient(180deg, #FFF7BF 0%, #FFD44A 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.8), 0 5px 0 #C47D06;
+}
+
+.match-vehicle {
+  border: 3.5px solid #0F2A52;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF4D8 100%);
+  box-shadow: inset 0 3px 0 #FFFFFF, 0 5px 0 #8BAAC9;
+  padding: 10px;
+}
+
+.match-vehicle.selected {
+  background: linear-gradient(180deg, #FFF7BF 0%, #FFD44A 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.8), 0 5px 0 #C47D06;
+}
+
+.setting-row {
+  border: 3px solid #0F2A52;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F7FF 100%);
+  box-shadow: inset 0 2px 0 #FFFFFF, 0 4px 0 #9BB6D4;
+  padding: 10px 16px;
+}
+
+.toby-strip-compact {
+  margin-top: -10px;
+}
+
+.toby-strip-compact .toby-actor.toby-sm {
+  width: clamp(118px, 14vw, 152px);
+  height: clamp(136px, 16vw, 174px);
+}
+
+.toby-strip-bubble {
+  margin-bottom: 34px;
+  padding: 10px 22px;
+  box-shadow: inset 0 3px 0 #FFFFFF, 0 4px 0 rgba(15, 42, 82, 0.2);
+}
+
+.fb-close-btn {
+  top: -20px;
+  right: -20px;
+}
+
+.level-progress-label {
+  color: #FFFFFF;
+  -webkit-text-stroke: 2.5px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+}
+
+.rewards-board-frame {
+  padding: 26px 16px 16px;
+}
+
+/* --- 10. Mobile Polish (390x844) --- */
+@media (max-width: 640px) {
+  .logo-badge.ref-banner-title {
+    min-width: 0;
+    width: 100%;
+    padding: 12px 20px 14px;
+    border-radius: 28px;
+  }
+  .home-control-dock {
+    width: 100%;
+    padding: 10px 12px 14px;
+    border-radius: 24px;
+  }
+  .big-btn {
+    min-width: 132px;
+    padding: 8px 18px 10px;
+    font-size: 16.5px;
+  }
+  .round-tile-btn {
+    min-width: 132px;
+    padding: 6px 14px 8px;
+    font-size: 14.5px;
+  }
+  .top-bar {
+    border-radius: 22px;
+    padding: 6px 10px;
+  }
+  .home-status-bar.ref-hud-cream {
+    border-radius: 22px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .home-sound-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .home-sound-btn .ui-coin-sprite {
+    width: 34px;
+    height: 34px;
+  }
+  .hero-vehicle-board {
+    max-width: none;
+    aspect-ratio: auto;
+    min-height: 112px;
+    gap: 4px;
+    padding: 8px 6px 10px;
+    border-radius: 20px;
+  }
+  .hero-vehicle {
+    height: auto;
+    min-height: 56px;
+    max-height: 68px;
+  }
+  .hero-cat-pill {
+    font-size: 11px;
+    padding: 1px 10px;
+  }
+  .question-shell {
+    padding: 14px 12px 12px;
+  }
+  .fb-close-btn {
+    top: -16px;
+    right: -12px;
+  }
+}
+
+
+/* ============================================================================
+   LANDSCAPE-ONLY LOCK & GUARD (ANDROID PHONES + TABLETS) (v24)
+   ============================================================================ */
+
+/* Hidden by default in landscape */
+.rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background:
+    radial-gradient(ellipse at 50% 25%, #8BD8FF 0%, #44AEF5 60%, #2480D8 100%);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.rotate-card {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 24px 26px;
+  border: 4.5px solid #0F2A52;
+  border-radius: 32px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF3D4 100%);
+  box-shadow:
+    inset 0 0 0 4px #FFD142,
+    inset 0 8px 0 3px rgba(255, 255, 255, 0.8),
+    0 9px 0 #1C62B8,
+    0 20px 40px rgba(15, 42, 82, 0.35);
+}
+
+.rotate-device-wrap {
+  position: relative;
+  width: 112px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rotate-phone {
+  width: 48px;
+  height: 78px;
+  border: 4px solid #0F2A52;
+  border-radius: 12px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px 5px;
+  box-shadow: 0 4px 0 rgba(15, 42, 82, 0.18);
+  animation: rotatePhoneTilt 2.4s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.rotate-phone-screen {
+  width: 100%;
+  flex: 1;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #63C7F5 0%, #2482F0 100%);
+}
+
+.rotate-phone-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0F2A52;
+  margin-top: 4px;
+}
+
+.rotate-arrow-svg {
+  position: absolute;
+  top: -8px;
+  right: 2px;
+  animation: rotateArrowBob 2.4s ease-in-out infinite;
+}
+
+@keyframes rotatePhoneTilt {
+  0%, 15% { transform: rotate(0deg); }
+  50%, 75% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes rotateArrowBob {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.08) rotate(8deg); opacity: 1; }
+}
+
+.rotate-toby {
+  width: 118px;
+  height: 136px;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 8px 10px rgba(15, 42, 82, 0.22));
+}
+
+.rotate-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 700;
+  color: #0F2A52;
+  line-height: 1.15;
+}
+
+.rotate-msg {
+  font-size: 16px;
+  font-weight: 700;
+  color: #355278;
+  line-height: 1.4;
+  max-width: 310px;
+}
+
+.rotate-pill {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  -webkit-text-stroke: 2.5px #0F2A52;
+  paint-order: stroke fill;
+  padding: 8px 26px;
+  border: 3.5px solid #0F2A52;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #4FE888 0%, #1DC460 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #0B6B33;
+}
+
+/* Lock out portrait mode on ALL phones & tablets held vertically */
+@media (orientation: portrait) {
+  html, body {
+    overflow: hidden !important;
+    height: 100dvh !important;
+  }
+  .app-root {
+    display: none !important;
+  }
+  .rotate-overlay {
+    display: flex !important;
+  }
+}
+
+/* Tighten Level 2 Classify slightly so it fits 1280x800 cleanly with ZERO scroll */
+@media (min-width: 900px) and (min-height: 700px) {
+  .draggable-vehicle,
+  .vehicle-board {
+    height: clamp(176px, 24vh, 212px);
+  }
+  .drop-zone {
+    min-height: 74px;
+    padding: 8px 14px 10px;
+  }
+  .question-shell .play-stage .toby-actor.toby-md {
+    width: 176px;
+    height: 204px;
+  }
+}
+
+/* --- Tablet Landscape (768px - 1180px, e.g. iPad / Android Tablets) --- */
+@media (orientation: landscape) and (max-width: 1180px) and (min-height: 501px) {
+  .screen-root {
+    padding: 12px 18px;
+    gap: 10px;
+  }
+  .level-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .level-card {
+    min-height: 114px;
+    padding: 8px 8px 10px;
+  }
+  .identify-grid {
+    grid-template-columns: minmax(210px, 1fr) minmax(230px, 1fr);
+    gap: 14px;
+  }
+  .rewards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .home-wrap .toby-actor.toby-lg,
+  .splash-wrap .toby-actor.toby-lg {
+    width: 196px;
+    height: 226px;
+  }
+}
+
+/* --- Small Android Phone Landscape (height <= 500px, e.g. 740x360, 844x390, 915x412) --- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .screen-root {
+    padding: 6px 12px;
+    gap: 6px;
+    justify-content: center;
+  }
+  .top-bar,
+  .home-status-bar.ref-hud-cream {
+    padding: 4px 10px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 #1D5EA8;
+  }
+  .icon-btn,
+  .home-sound-btn,
+  .ui-coin-sprite {
+    width: 34px;
+    height: 34px;
+  }
+  .banner-title {
+    min-height: 30px;
+    padding: 2px 14px;
+    font-size: 13px;
+    border-width: 2.5px;
+    -webkit-text-stroke: 2px #0F2A52;
+  }
+  .star-pill,
+  .progress-pill {
+    padding: 2px 10px;
+    font-size: 13px;
+    border-width: 2.5px;
+  }
+  .ui-star-sprite {
+    width: 18px;
+    height: 18px;
+  }
+  .logo-badge.ref-banner-title {
+    padding: 6px 26px 8px;
+    min-width: 0;
+    border-width: 3.5px;
+    border-radius: 24px;
+  }
+  .logo-title {
+    font-size: 26px;
+    -webkit-text-stroke: 2.5px #FFFFFF;
+  }
+  .logo-sub {
+    margin-top: 4px;
+    font-size: 10px;
+    padding: 1px 12px;
+  }
+  .splash-wrap {
+    gap: 6px;
+  }
+  .hero-stage {
+    gap: 10px;
+    padding: 0;
+  }
+  .home-wrap .toby-actor.toby-lg,
+  .splash-wrap .toby-actor.toby-lg {
+    width: 108px;
+    height: 124px;
+  }
+  .toby-tap-badge {
+    top: -4px;
+    right: -10px;
+    font-size: 9px;
+    padding: 1px 6px;
+  }
+  .hero-vehicle-board {
+    max-width: 138px;
+    aspect-ratio: 4 / 2.7;
+    padding: 6px 6px 6px;
+    border-width: 3px;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 3px #45A4FF, 0 4px 0 #1B64BD;
+  }
+  .hero-vehicle {
+    height: calc(100% - 22px);
+    min-height: 44px;
+  }
+  .hero-cat-pill {
+    font-size: 10px;
+    padding: 1px 10px;
+  }
+  .home-control-dock {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 6px 12px 8px;
+    border-width: 2.5px;
+    border-radius: 999px;
+  }
+  .home-actions,
+  .home-quick-row {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .big-btn {
+    min-width: 112px;
+    padding: 5px 14px 6px;
+    font-size: 14px;
+    border-width: 2.5px;
+    -webkit-text-stroke: 2px #0F2A52;
+    box-shadow: 0 3px 0 #0B6B33;
+  }
+  .big-btn.btn-blue {
+    box-shadow: 0 3px 0 #10408A;
+  }
+  .round-tile-btn {
+    min-width: 104px;
+    padding: 5px 12px 6px;
+    font-size: 12.5px;
+    border-width: 2.5px;
+  }
+  .ui-btn-sprite-icon {
+    width: 20px;
+    height: 20px;
+  }
+  /* Keep Level Select 5x2 horizontal even on narrow phone landscape! */
+  .level-board-shell {
+    width: 100%;
+  }
+  .level-tab-pill {
+    min-height: 30px;
+    padding: 2px 18px;
+    font-size: 13px;
+    margin-bottom: -14px;
+    border-width: 2.5px;
+  }
+  .level-board-frame {
+    padding: 18px 10px 8px;
+    grid-template-columns: auto 1fr auto;
+    gap: 6px;
+  }
+  .level-side-arrow {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+  }
+  .level-side-arrow .ui-arrow-sprite {
+    width: 32px;
+    height: 32px;
+  }
+  .level-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .level-card {
+    min-height: 76px;
+    padding: 5px 4px 6px;
+    border-width: 2.5px;
+    border-radius: 14px;
+    box-shadow: 0 3px 0 #2D5C92;
+  }
+  .level-num {
+    font-size: 22px;
+    -webkit-text-stroke: 2px #FFFFFF;
+  }
+  .level-name {
+    font-size: 9.5px;
+    line-height: 1.05;
+  }
+  .level-stars .ui-star-sprite {
+    width: 14px;
+    height: 14px;
+  }
+  /* Compact Question / Identify / Classify in phone landscape */
+  .game-panel {
+    gap: 4px;
+  }
+  .level-progress-wrap {
+    gap: 6px;
+  }
+  .level-progress-track {
+    height: 9px;
+  }
+  .level-progress-label {
+    font-size: 11px;
+  }
+  .question-shell {
+    padding: 8px 12px 6px;
+    gap: 6px;
+    border-width: 3px;
+    border-radius: 20px;
+  }
+  .identify-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-right: 0;
+  }
+  .identify-right-col {
+    padding-right: 28px;
+    gap: 5px;
+  }
+  .identify-vehicle-well {
+    min-height: 148px;
+    padding: 6px;
+  }
+  .identify-vehicle-well > img {
+    height: 112px;
+  }
+  .identify-q,
+  .question-bar-inline,
+  .clue-card {
+    padding: 5px 10px;
+    font-size: 14px;
+    border-width: 2.5px;
+    border-radius: 14px;
+  }
+  .choice-card.ref-pill-choice {
+    min-height: 36px;
+    padding: 3px 10px 4px 12px;
+    font-size: 14px;
+    border-width: 2.5px;
+  }
+  .draggable-vehicle,
+  .vehicle-board {
+    height: 122px;
+    padding: 6px 10px;
+  }
+  .drop-zone {
+    min-height: 52px;
+    padding: 4px 8px;
+    flex-direction: row;
+    gap: 6px;
+  }
+  .drop-zone .ui-zone-sprite {
+    width: 26px;
+    height: 26px;
+  }
+  .drop-zone .dz-label {
+    font-size: 14px;
+    -webkit-text-stroke: 2px #0F2A52;
+  }
+  .q-footer-bar {
+    grid-template-columns: auto 1fr auto;
+    padding-top: 4px;
+    margin-top: 0;
+  }
+  .q-dots {
+    grid-column: auto;
+    order: 0;
+  }
+  .q-hint-btn {
+    min-width: 82px;
+    padding: 2px 10px;
+    font-size: 12px;
+  }
+  .q-pager-text {
+    font-size: 12px;
+    min-width: 30px;
+  }
+  .q-pager .arrow-coin-btn,
+  .q-pager .ui-arrow-sprite {
+    width: 24px;
+    height: 24px;
+  }
+  .toby-strip,
+  .toby-strip-compact {
+    display: none;
+  }
+  .toby-dock {
+    width: 112px;
+  }
+  .toby-dock .toby-actor.toby-md {
+    width: 96px;
+    height: 110px;
+  }
+  .toby-speech {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .world-grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
+    gap: 8px;
+  }
+  .world-card-scene {
+    height: 92px;
+  }
+  .rewards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .feedback-card {
+    padding: 10px 14px 12px;
+    gap: 6px;
+  }
+  .feedback-card .toby-actor.toby-fb {
+    width: 92px;
+    height: 106px;
+  }
+  .feedback-body img.fb-vehicle {
+    height: 76px;
+  }
+}
+
+
+/* ============================================================================
+   BOXLESS CENTERED 4-BUTTON HOME + HERO-SCALED TOBY BY ENVIRONMENT (v25)
+   ============================================================================ */
+
+/* Remove the outer cream box around PLAY / LEARN / REWARDS / SETTINGS and center cleanly */
+.home-control-dock {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 2px 0 0 !important;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.home-actions,
+.home-quick-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.home-control-dock .big-btn {
+  min-width: 196px;
+}
+
+.home-control-dock .round-tile-btn {
+  min-width: 196px;
+  padding: 8px 24px 10px;
+  font-size: 17px;
+}
+
+/* Larger Hero-Scaled Toby on Splash (first scene) & Home */
+.home-wrap .toby-actor.toby-lg,
+.splash-wrap .toby-actor.toby-lg {
+  width: clamp(232px, 26vw, 316px);
+  height: clamp(268px, 30vw, 364px);
+  margin-bottom: -14px;
+}
+
+/* Slightly larger balanced Hero stage so Toby stands heroically beside the 3 boards */
+.home-wrap .hero-stage,
+.splash-wrap .hero-stage {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+}
+
+.home-wrap .hero-vehicle-board,
+.splash-wrap .hero-vehicle-board {
+  margin-bottom: 18px;
+}
+
+/* Larger Grounded Toby inside Gameplay Environments (Land / Water / Air) */
+@media (min-width: 900px) and (min-height: 700px) {
+  .question-shell .play-stage .toby-actor.toby-md,
+  .explore-showcase .toby-dock .toby-actor.toby-md {
+    width: 238px;
+    height: 274px;
+  }
+  .toby-dock {
+    width: 256px;
+  }
+  .toby-strip-compact .toby-actor.toby-sm {
+    width: 168px;
+    height: 194px;
+  }
+  .toby-strip .toby-actor.toby-sm {
+    width: 186px;
+    height: 214px;
+  }
+  .toby-tap-badge {
+    top: 2px;
+    right: -6px;
+  }
+  .question-shell .draggable-vehicle,
+  .question-shell .vehicle-board {
+    height: 204px;
+  }
+}
+
+/* Tablet Landscape (768px - 1180px) larger Toby */
+@media (orientation: landscape) and (max-width: 1180px) and (min-height: 501px) {
+  .home-wrap .toby-actor.toby-lg,
+  .splash-wrap .toby-actor.toby-lg {
+    width: 256px;
+    height: 294px;
+    margin-bottom: -10px;
+  }
+  .question-shell .play-stage .toby-actor.toby-md,
+  .explore-showcase .toby-dock .toby-actor.toby-md {
+    width: 206px;
+    height: 238px;
+  }
+}
+
+/* Android Phone Landscape (height <= 500px): boxless centered single-row 4 buttons + larger Toby */
+@media (orientation: landscape) and (max-height: 500px) {
+  .home-control-dock {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: auto !important;
+    padding: 0 !important;
+  }
+  .home-actions,
+  .home-quick-row {
+    width: auto !important;
+    gap: 8px !important;
+  }
+  .home-control-dock .big-btn {
+    min-width: 118px;
+    padding: 6px 14px 7px;
+    font-size: 14px;
+  }
+  .home-control-dock .round-tile-btn {
+    min-width: 112px;
+    padding: 6px 12px 7px;
+    font-size: 13px;
+  }
+  .home-wrap .toby-actor.toby-lg,
+  .splash-wrap .toby-actor.toby-lg {
+    width: 142px;
+    height: 164px;
+    margin-bottom: -12px;
+  }
+  .home-wrap .hero-vehicle-board,
+  .splash-wrap .hero-vehicle-board {
+    margin-bottom: 10px;
+  }
+  .toby-dock {
+    width: 132px;
+  }
+  .toby-dock .toby-actor.toby-md {
+    width: 122px;
+    height: 140px;
+  }
+}
+
+
+/* ============================================================================
+   POSTER FIRST SCENE + DEAD-CENTER VEHICLES + 1-BY-1 STACKED BUTTONS (v26)
+   ============================================================================ */
+
+/* --- 1. Cinematic Poster First Scene (Splash) --- */
+.poster-scene {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 3vh, 34px) 20px clamp(26px, 4.5vh, 44px);
+}
+
+.screen-root:has(.poster-scene) {
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.poster-top {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.poster-crest {
+  transform: scale(1.06);
+}
+
+/* Vehicles placed artistically across sky, ocean & road (like a movie poster!) */
+.poster-veh {
+  position: absolute;
+  pointer-events: none;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(15, 42, 82, 0.28));
+  z-index: 3;
+}
+
+.poster-plane {
+  top: 7%;
+  right: 3%;
+  width: clamp(160px, 23vw, 310px);
+  transform: rotate(-6deg);
+}
+
+.poster-heli {
+  top: 15%;
+  left: 3%;
+  width: clamp(118px, 16vw, 220px);
+}
+
+.poster-ship {
+  right: 2%;
+  bottom: 20%;
+  width: clamp(190px, 26vw, 360px);
+}
+
+.poster-bus {
+  left: 30%;
+  bottom: 14%;
+  width: clamp(175px, 24vw, 320px);
+  z-index: 4;
+}
+
+.poster-car {
+  left: 50%;
+  bottom: 8%;
+  width: clamp(150px, 20vw, 265px);
+  z-index: 5;
+}
+
+/* Giant Foreground Poster Hero: Toby */
+.poster-toby-anchor {
+  position: absolute;
+  left: clamp(6px, 3vw, 56px);
+  bottom: clamp(-8px, 1vh, 10px);
+  z-index: 7;
+}
+
+.poster-toby-anchor .toby-actor.toby-lg {
+  width: clamp(240px, 30vw, 410px);
+  height: clamp(276px, 35vw, 470px);
+}
+
+.poster-toby-anchor .toby-tap-badge {
+  top: 22px;
+  right: 6px;
+}
+
+.poster-cta {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(4px, 1.5vh, 14px);
+}
+
+.poster-start-btn {
+  min-width: clamp(240px, 30vw, 330px);
+  font-size: clamp(20px, 2.5vw, 28px);
+  padding: 13px 38px 15px;
+}
+
+/* --- 2. Home Screen: Dead-Center Vehicles + 1-by-1 Stacked Buttons + Huge Left Toby --- */
+.home-wrap {
+  position: relative;
+  z-index: 4;
+  gap: 10px;
+}
+
+.home-vehicles-centered {
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+  gap: clamp(12px, 2vw, 22px) !important;
+}
+
+.home-vehicles-centered .hero-vehicle-board {
+  margin-bottom: 0 !important;
+  flex: 0 1 206px;
+  max-width: 210px;
+  aspect-ratio: 4 / 2.9;
+}
+
+/* 4 buttons stacked cleanly ONE BY ONE dead-center */
+.home-btn-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 4px auto 0;
+  z-index: 6;
+}
+
+.home-stack-btn {
+  width: min(246px, 72vw);
+  min-width: 220px !important;
+  justify-content: center;
+}
+
+.home-btn-stack .big-btn {
+  padding: 8px 26px 10px;
+  font-size: clamp(18px, 2vw, 22px);
+}
+
+.home-btn-stack .round-tile-btn {
+  padding: 7px 24px 9px;
+  font-size: clamp(15px, 1.8vw, 18px);
+}
+
+/* Huge Independent Grounded Toby on the Left Foreground Road */
+.home-toby-anchor {
+  position: fixed;
+  left: clamp(4px, 1.4vw, 24px);
+  bottom: clamp(4px, 1.5vh, 14px);
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.home-toby-anchor .toby-actor.toby-lg {
+  width: clamp(232px, 25vw, 356px);
+  height: clamp(268px, 29vw, 410px);
+  margin-bottom: 0;
+}
+
+.home-toby-anchor .toby-tap-badge {
+  top: 22px;
+  left: 24px;
+  right: auto;
+}
+
+/* --- Tablet Landscape (768px - 1180px) --- */
+@media (orientation: landscape) and (max-width: 1180px) and (min-height: 501px) {
+  .home-toby-anchor {
+    left: 6px;
+    bottom: 6px;
+  }
+  .home-toby-anchor .toby-actor.toby-lg {
+    width: 248px;
+    height: 286px;
+  }
+  .home-vehicles-centered .hero-vehicle-board {
+    max-width: 172px;
+  }
+  .poster-toby-anchor .toby-actor.toby-lg {
+    width: 310px;
+    height: 358px;
+  }
+  .poster-bus { left: 32%; bottom: 16%; }
+  .poster-car { left: 53%; bottom: 9%; }
+}
+
+/* --- Android Phone Landscape (height <= 500px, e.g. 844x390) --- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .poster-scene {
+    padding: 10px 14px 12px;
+  }
+  .poster-crest {
+    transform: scale(0.92);
+  }
+  .poster-plane { top: 4%; right: 2%; width: 148px; }
+  .poster-heli { top: 10%; left: 2%; width: 110px; }
+  .poster-ship { right: 2%; bottom: 18%; width: 170px; }
+  .poster-bus { left: 28%; bottom: 15%; width: 150px; }
+  .poster-car { left: 49%; bottom: 7%; width: 132px; }
+  .poster-toby-anchor {
+    left: 10px;
+    bottom: -4px;
+  }
+  .poster-toby-anchor .toby-actor.toby-lg {
+    width: 176px;
+    height: 204px;
+  }
+  .poster-start-btn {
+    min-width: 200px;
+    font-size: 16px;
+    padding: 8px 22px 9px;
+  }
+
+  /* Phone Landscape Home: dead-center 3 cards + compact 1-by-1 stacked 4 buttons + big left Toby! */
+  .home-wrap {
+    gap: 5px;
+  }
+  .home-vehicles-centered {
+    gap: 10px !important;
+  }
+  .home-vehicles-centered .hero-vehicle-board {
+    flex: 0 1 124px;
+    max-width: 128px;
+    min-height: 82px;
+    padding: 5px 6px 6px;
+  }
+  .home-vehicles-centered .hero-vehicle {
+    max-height: 50px;
+    min-height: 36px;
+  }
+  .home-btn-stack {
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .home-stack-btn {
+    width: 186px;
+    min-width: 176px !important;
+  }
+  .home-btn-stack .big-btn {
+    padding: 4px 16px 5px;
+    font-size: 13.5px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 #0B6B33;
+  }
+  .home-btn-stack .big-btn.btn-blue {
+    box-shadow: 0 3px 0 #10408A;
+  }
+  .home-btn-stack .round-tile-btn {
+    padding: 3px 14px 4px;
+    font-size: 12.5px;
+    border-width: 2.5px;
+  }
+  .home-toby-anchor {
+    left: 10px;
+    bottom: 0;
+  }
+  .home-toby-anchor .toby-actor.toby-lg {
+    width: 168px;
+    height: 194px;
+  }
+  .home-toby-anchor .toby-tap-badge {
+    top: 4px;
+    right: -4px;
+  }
+}
+
+
+/* --- Cohesive Baked Poster Background (vehicles locked onto road/ocean at ALL aspect ratios!) --- */
+
+
+.poster-toby-anchor {
+  left: clamp(2px, 1.8vw, 34px);
+  bottom: clamp(-10px, 0.5vh, 6px);
+}
+
+.poster-toby-anchor .toby-tap-badge {
+  top: 18px;
+  left: 24px;
+  right: auto;
+}
+
+
+/* --- Safe-4:3 Poster Framing & Clean Toby / TAP ME! Placement (v29) --- */
+
+
+.poster-toby-anchor .toby-tap-badge {
+  top: 2px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+@media (orientation: landscape) and (max-width: 1160px) and (min-height: 501px) {
+  .poster-toby-anchor {
+    left: 6px;
+    bottom: -4px;
+  }
+  .poster-toby-anchor .toby-actor.toby-lg {
+    width: clamp(200px, 24vw, 256px);
+    height: clamp(232px, 28vw, 296px);
+  }
+}
+
+
+/* ============================================================================
+   ANDROID APK POLISH: SAFE AREAS, CRISP ALIGNMENT, NO SYSTEM FONT DRIFT &
+   EXTRA VIBRANT CHILD-FRIENDLY UI FINISH (v31)
+   ============================================================================ */
+
+/* Global clean button reset for Android WebView (prevents grey native boxes) */
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+  border-color: transparent;
+}
+
+/* Safe viewport height + notch / rounded-corner safe areas on Android phones */
+html, body, .app-root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.screen-root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+/* Crisp unstretched icon alignment inside all pills & buttons */
+.big-btn img,
+.ref-btn img,
+.round-tile-btn img,
+.star-pill img,
+.icon-btn img,
+.arrow-coin-btn img,
+.choice-state-slot img,
+.drop-zone img {
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+}
+
+.star-pill .ui-star-sprite {
+  width: 24px;
+  height: 24px;
+}
+
+/* Make the entrance & gameplay environments glow warmly for children */
+.world-splash .bg-overlay {
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255, 248, 196, 0.34) 0%, rgba(255, 255, 255, 0) 56%),
+    linear-gradient(180deg, rgba(20, 96, 178, 0.06) 0%, rgba(255, 255, 255, 0) 50%, rgba(12, 42, 78, 0.16) 100%);
+}
+
+.world-land .bg-overlay,
+.world-water .bg-overlay,
+.world-air .bg-overlay {
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(255, 250, 224, 0.24) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, rgba(16, 62, 118, 0.08) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(12, 42, 78, 0.18) 100%);
+}
+
+.world-fx-canvas {
+  opacity: 0.68;
+}
+
+/* Richer glowing vehicle card rims & subtle ambient hover spark */
+.hero-vehicle-board.world-tile-land:hover {
+  box-shadow: inset 0 0 0 4.5px #22C978, inset 0 7px 0 3px rgba(255, 255, 255, 0.85), 0 9px 0 #0F8B4E, 0 16px 28px rgba(18, 168, 92, 0.36);
+}
+.hero-vehicle-board.world-tile-water:hover {
+  box-shadow: inset 0 0 0 4.5px #1AB0E6, inset 0 7px 0 3px rgba(255, 255, 255, 0.85), 0 9px 0 #0B6F9C, 0 16px 28px rgba(14, 135, 184, 0.36);
+}
+.hero-vehicle-board.world-tile-air:hover {
+  box-shadow: inset 0 0 0 4.5px #6E7AF7, inset 0 7px 0 3px rgba(255, 255, 255, 0.85), 0 9px 0 #3E46B8, 0 16px 28px rgba(88, 99, 229, 0.36);
+}
+
+/* Clean crisp Rewards badge tiles & level card spacing */
+.badge-chip {
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.7), 0 4px 0 rgba(15, 42, 82, 0.18);
+}
+
+.rewards-hero-item {
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.78), 0 4px 0 #C47F08;
+}
+
+.q-pager {
+  box-shadow: inset 0 2px 0 #FFFFFF, 0 3px 0 #C47F08;
+}
+
+/* Ensure Home status bar items never collide on narrow phones (740x360 / 800x360 / 844x390) */
+.home-status-bar {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.home-status-left,
+.home-sound-btn {
+  flex-shrink: 0;
+}
+
+.home-progress-group {
+  min-width: 0;
+  justify-content: center;
+}
+
+.home-progress-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Compact phone landscape extra tuning (740x360, 800x360, 844x390, 915x412) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .screen-root {
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .home-progress-mini {
+    width: 68px;
+    height: 10px;
+  }
+  .home-progress-text {
+    font-size: 12px;
+  }
+  .star-pill .ui-star-sprite {
+    width: 18px;
+    height: 18px;
+  }
+  .home-toby-anchor {
+    left: max(8px, env(safe-area-inset-left));
+    bottom: 2px;
+  }
+  .home-toby-anchor .toby-actor.toby-lg {
+    width: clamp(132px, 19vw, 172px);
+    height: clamp(152px, 22vw, 198px);
+  }
+  .home-toby-anchor .toby-tap-badge {
+    top: -4px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    font-size: 9px;
+    padding: 1px 7px;
+  }
+  .drop-zone {
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 #096136;
+  }
+  .drop-zone.water {
+    box-shadow: 0 3px 0 #065578;
+  }
+  .drop-zone.air {
+    box-shadow: 0 3px 0 #2D3396;
+  }
+  /* Compact Rewards screen so it scrolls cleanly inside phone landscape */
+  .rewards-board-shell {
+    width: 100%;
+  }
+  .rewards-board-frame {
+    padding: 18px 10px 10px;
+    gap: 8px;
+  }
+  .rewards-hero-item {
+    padding: 2px 10px 2px 4px;
+    font-size: 12px;
+  }
+  .rewards-hero-item strong {
+    font-size: 14px;
+  }
+  .ui-reward-sprite,
+  .ui-medal-sprite {
+    width: 28px;
+    height: 28px;
+  }
+  .collection-col {
+    padding: 8px;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+  .coll-tile > img {
+    height: 32px;
+  }
+  .coll-tile span {
+    font-size: 10px;
+  }
+}
+
+/* Tablet Landscape (1024x600 budget Android tablet & 1024x768 iPad) clean fit */
+@media (orientation: landscape) and (min-height: 501px) and (max-height: 680px) {
+  .screen-root {
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  .logo-badge.ref-banner-title {
+    padding: 10px 36px 12px;
+  }
+  .logo-title {
+    font-size: clamp(28px, 4vw, 42px);
+  }
+  .home-vehicles-centered .hero-vehicle-board {
+    max-width: 168px;
+    padding: 8px 10px;
+  }
+  .home-btn-stack {
+    gap: 6px;
+  }
+  .home-btn-stack .big-btn {
+    padding: 6px 22px 8px;
+    font-size: 17px;
+  }
+  .home-btn-stack .round-tile-btn {
+    padding: 5px 20px 7px;
+    font-size: 15px;
+  }
+  .home-toby-anchor .toby-actor.toby-lg {
+    width: 230px;
+    height: 266px;
+  }
+  .level-card {
+    min-height: 106px;
+    padding: 8px 8px 10px;
+  }
+  .identify-vehicle-well {
+    min-height: 196px;
+  }
+  .identify-vehicle-well > img {
+    height: 156px;
+  }
+  .draggable-vehicle,
+  .vehicle-board {
+    height: 172px;
+  }
+  .toby-strip-compact {
+    margin-top: -6px;
+  }
+  .toby-strip-compact .toby-actor.toby-sm {
+    width: 118px;
+    height: 136px;
+  }
+}
+
+
+/* --- Final Above-the-Fold Polish for Android Phones (844x390) & Budget Tablets (1024x600) (v32) --- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .question-shell .play-stage {
+    gap: 8px;
+  }
+  .question-shell .draggable-vehicle,
+  .question-shell .vehicle-board {
+    height: 108px;
+    padding: 4px 8px 6px;
+    border-width: 3px;
+    border-radius: 18px;
+  }
+  .question-shell .draggable-vehicle > img,
+  .question-shell .vehicle-board > img {
+    height: calc(100% - 22px);
+    min-height: 56px;
+  }
+  .vehicle-label-chip {
+    font-size: 11px;
+    padding: 1px 10px;
+    margin-top: 2px;
+  }
+  .question-shell .toby-dock {
+    width: 92px;
+    gap: 2px;
+  }
+  .question-shell .toby-dock .toby-actor.toby-md {
+    width: 78px;
+    height: 90px;
+  }
+  .question-shell .toby-speech {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-width: 2px;
+  }
+  .question-bar-inline {
+    padding: 3px 10px;
+    border-width: 2.5px;
+  }
+  .question-bar-inline .question-text {
+    font-size: 13.5px;
+  }
+  .question-speaker-btn,
+  .question-speaker-btn .ui-coin-sprite {
+    width: 28px;
+    height: 28px;
+  }
+  .drop-zone {
+    min-height: 44px;
+    padding: 3px 8px;
+    border-radius: 16px;
+  }
+  .board-sound-chip,
+  .board-sound-chip .ui-coin-sprite {
+    width: 26px;
+    height: 26px;
+    top: 6px;
+    right: 6px;
+  }
+}
+
+@media (orientation: landscape) and (min-height: 501px) and (max-height: 680px) {
+  .question-shell {
+    padding: 12px 16px 10px;
+    gap: 8px;
+  }
+  .question-bar-inline {
+    padding: 6px 14px;
+  }
+  .question-bar-inline .question-text {
+    font-size: 18px;
+  }
+  .question-shell .draggable-vehicle,
+  .question-shell .vehicle-board {
+    height: 146px;
+    padding: 8px 12px 10px;
+  }
+  .question-shell .draggable-vehicle > img,
+  .question-shell .vehicle-board > img {
+    height: calc(100% - 28px);
+    min-height: 78px;
+  }
+  .question-shell .toby-dock {
+    width: 144px;
+  }
+  .question-shell .toby-dock .toby-actor.toby-md {
+    width: 126px;
+    height: 144px;
+  }
+  .drop-zone {
+    min-height: 58px;
+    padding: 6px 12px 8px;
+  }
+  .identify-vehicle-well {
+    min-height: 168px;
+  }
+  .identify-vehicle-well > img {
+    height: 132px;
+  }
+  .toby-strip,
+  .toby-strip-compact {
+    gap: 10px;
+    margin-top: -2px;
+  }
+  .toby-strip .toby-actor.toby-sm,
+  .toby-strip-compact .toby-actor.toby-sm {
+    width: 96px;
+    height: 110px;
+  }
+  .toby-strip-bubble {
+    margin-bottom: 18px;
+    padding: 6px 16px;
+    font-size: 13.5px;
+  }
+  .toby-strip .toby-tap-badge {
+    top: -6px;
+    right: -12px;
+    font-size: 9px;
+    padding: 1px 6px;
+  }
+  .level-board-frame {
+    padding: 20px 14px 10px;
+  }
+  .level-card {
+    min-height: 98px;
+    padding: 6px 6px 8px;
+  }
+  .level-num {
+    font-size: 28px;
+  }
+  .level-name {
+    font-size: 11px;
+  }
+}
+
+
+/* ============================================================================
+   BIGGER, HERO-SIZED VEHICLE ARTWORK ACROSS ALL SCREENS (v33)
+   Combined with auto-trimmed PNGs -> vehicles render 2x-2.8x larger & crisper!
+   ============================================================================ */
+
+/* Home portal cards: bigger Bus / Ship / Helicopter filling the glossy frame */
+.hero-vehicle-board .hero-vehicle {
+  width: 96%;
+  height: calc(100% - 26px);
+  max-height: none;
+  object-fit: contain;
+}
+
+.home-vehicles-centered .hero-vehicle-board {
+  padding: 10px 10px 10px;
+}
+
+/* Gameplay Identify & Classify hero boards */
+.identify-vehicle-well > img {
+  width: 96%;
+  height: clamp(190px, 28vh, 236px);
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.question-shell .draggable-vehicle > img,
+.question-shell .vehicle-board > img {
+  width: 94%;
+  height: calc(100% - 30px);
+  min-height: 120px;
+  object-fit: contain;
+}
+
+/* World Select & Explore Showcase */
+.world-card-scene {
+  height: clamp(148px, 22vh, 186px);
+  padding: 6px;
+}
+
+.world-card-scene img {
+  width: 96%;
+  height: 96%;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.explore-vehicle-big > img {
+  height: clamp(160px, 27vh, 220px);
+  width: 96%;
+}
+
+.strip-thumb > img {
+  height: 64px;
+  width: 96%;
+}
+
+/* Choice cards (Guess / Journey / Quiz), Match board, Feedback popup & Rewards */
+.choice-card:not(.ref-pill-choice) > img {
+  height: clamp(104px, 18vh, 146px);
+  width: 96%;
+}
+
+.match-vehicle > img {
+  height: clamp(76px, 13vh, 102px);
+  width: 96%;
+}
+
+.feedback-body img.fb-vehicle {
+  height: 132px;
+  max-width: 230px;
+}
+
+.coll-tile > img {
+  height: 58px;
+  width: 96%;
+}
+
+/* Keep compact phone landscape (844x390) tight & unclipped while looking huge */
+@media (orientation: landscape) and (max-height: 500px) {
+  .home-vehicles-centered .hero-vehicle-board {
+    padding: 4px 5px 6px;
+  }
+  .home-vehicles-centered .hero-vehicle {
+    height: calc(100% - 20px);
+    max-height: 58px;
+    width: 96%;
+  }
+  .identify-vehicle-well > img {
+    height: 128px;
+    width: 96%;
+  }
+  .question-shell .draggable-vehicle > img,
+  .question-shell .vehicle-board > img {
+    height: calc(100% - 22px);
+    min-height: 62px;
+  }
+  .world-card-scene {
+    height: 106px;
+  }
+  .coll-tile > img {
+    height: 38px;
+  }
+}
+
+/* Keep budget tablet landscape (1024x600) crisp & unclipped */
+@media (orientation: landscape) and (min-height: 501px) and (max-height: 680px) {
+  .identify-vehicle-well > img {
+    height: 148px;
+  }
+  .question-shell .draggable-vehicle > img,
+  .question-shell .vehicle-board > img {
+    height: calc(100% - 28px);
+    min-height: 88px;
+  }
+}
+
+
+/* ============================================================================
+   LARGER, MORE ATTRACTIVE GROUNDED TOBY EVERYWHERE + VOICE SYNC POLISH (v34)
+   ============================================================================ */
+
+/* Gentle alive highlight when Toby is actively speaking */
+body.toby-speaking .toby-speech,
+body.toby-speaking .toby-strip-bubble {
+  border-color: #1A7BF0;
+  box-shadow:
+    inset 0 3px 0 #FFFFFF,
+    0 0 0 4px rgba(43, 132, 240, 0.24),
+    0 5px 0 rgba(26, 123, 240, 0.35);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body.toby-speaking .toby-frame {
+  filter: drop-shadow(0 8px 14px rgba(15, 42, 82, 0.30)) brightness(1.03);
+}
+
+/* Bigger hero-scaled Toby across EVERY desktop screen */
+@media (min-width: 900px) and (min-height: 700px) {
+  .home-toby-anchor .toby-actor.toby-lg {
+    width: clamp(290px, 28vw, 405px);
+    height: clamp(334px, 32vw, 466px);
+  }
+  .home-toby-anchor {
+    left: clamp(2px, 1vw, 18px);
+    bottom: 2px;
+  }
+  .question-shell .play-stage .toby-actor.toby-md,
+  .explore-showcase .toby-dock .toby-actor.toby-md {
+    width: 268px;
+    height: 308px;
+  }
+  .toby-dock {
+    width: 278px;
+  }
+  .toby-strip .toby-actor.toby-sm {
+    width: 214px;
+    height: 246px;
+  }
+  .toby-strip-compact .toby-actor.toby-sm {
+    width: 196px;
+    height: 226px;
+  }
+  .feedback-card .toby-actor.toby-fb {
+    width: 228px;
+    height: 262px;
+  }
+  .complete-card .toby-actor {
+    width: 256px;
+    height: 294px;
+  }
+}
+
+/* Bigger Toby on Tablet Landscape (1024x600 & 1024x768) */
+@media (orientation: landscape) and (max-width: 1180px) and (min-height: 501px) {
+  .home-toby-anchor .toby-actor.toby-lg {
+    width: clamp(256px, 26vw, 310px);
+    height: clamp(294px, 30vw, 356px);
+  }
+  .feedback-card .toby-actor.toby-fb {
+    width: 196px;
+    height: 226px;
+  }
+  .complete-card .toby-actor {
+    width: 222px;
+    height: 256px;
+  }
+}
+
+/* Bigger Toby on Android Phone Landscape (844x390) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .home-toby-anchor .toby-actor.toby-lg {
+    width: clamp(168px, 22vw, 206px);
+    height: clamp(194px, 25vw, 238px);
+  }
+  .question-shell .toby-dock .toby-actor.toby-md {
+    width: 96px;
+    height: 110px;
+  }
+  .feedback-card .toby-actor.toby-fb {
+    width: 120px;
+    height: 138px;
+  }
+  .complete-card .toby-actor {
+    width: 138px;
+    height: 158px;
+  }
+}
+
+
+/* --- Center & Lift #drag-vehicle Board Dead-Center Inside Classify Panel (v35) --- */
+@media (min-width: 860px) and (min-height: 540px) {
+  .question-shell .play-stage:has(#drag-vehicle) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 224px;
+    padding: 0 0 8px;
+  }
+  .question-shell .play-stage:has(#drag-vehicle) .toby-dock {
+    position: absolute;
+    left: 4px;
+    bottom: -6px;
+    width: 210px;
+    z-index: 4;
+    pointer-events: auto;
+  }
+  .question-shell .play-stage:has(#drag-vehicle) .toby-dock .toby-actor.toby-md {
+    width: 196px;
+    height: 226px;
+  }
+  .question-shell .play-stage:has(#drag-vehicle) .vehicle-stage {
+    flex: 0 0 auto;
+    width: min(460px, 52%);
+    max-width: 480px;
+    margin: -10px auto 0;
+    z-index: 3;
+  }
+  .question-shell .play-stage:has(#drag-vehicle) .draggable-vehicle {
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+/* Center #drag-vehicle board cleanly on phone landscape too */
+@media (orientation: landscape) and (max-height: 500px) {
+  .question-shell .play-stage:has(#drag-vehicle) {
+    align-items: center;
+    justify-content: center;
+  }
+  .question-shell .play-stage:has(#drag-vehicle) .vehicle-stage {
+    margin: -4px auto 0;
+    max-width: 62%;
+  }
+}
+
+
+/* ============================================================================
+   CENTERED CLUE CARD + SPEECH BUBBLE NEAR TOBY'S HEAD + EVEN BIGGER TOBY (v35)
+   ============================================================================ */
+
+/* Bring Toby's speech bubble right down close to Toby's head (eliminates transparent gap above hair!) */
+.toby-dock {
+  gap: 0 !important;
+}
+
+.toby-dock .toby-speech {
+  position: relative;
+  z-index: 5;
+  margin-bottom: -34px;
+  padding: 8px 14px;
+}
+
+.toby-dock .toby-speech::after {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: #FFF3D4;
+  border-right: 3px solid #0F2A52;
+  border-bottom: 3px solid #0F2A52;
+  z-index: -1;
+}
+
+.toby-dock .toby-speech.hint-active::after {
+  background: #FFD6CC;
+  border-color: var(--coral-deep);
+}
+
+.toby-dock .toby-speech.good-active::after {
+  background: #C8F7DC;
+  border-color: var(--emerald-deep);
+}
+
+/* Also pull companion strip speech bubble snugly closer beside Toby's head */
+.toby-strip .toby-strip-bubble,
+.toby-strip-compact .toby-strip-bubble {
+  margin-bottom: 72px;
+  position: relative;
+}
+
+/* Center clue-card (Guess / Journey / Quiz) cleanly dead-center & vertically aligned */
+@media (min-width: 860px) and (min-height: 540px) {
+  .question-shell .play-stage:has(.clue-card) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 4px 0 8px;
+  }
+  .question-shell .play-stage:has(.clue-card) .toby-dock {
+    position: absolute;
+    left: 2px;
+    bottom: -10px;
+    width: 228px;
+    z-index: 4;
+  }
+  .question-shell .play-stage:has(.clue-card) .toby-dock .toby-actor.toby-md {
+    width: 214px;
+    height: 246px;
+  }
+  .question-shell .play-stage:has(.clue-card) .clue-card {
+    flex: 0 0 auto;
+    width: min(500px, 54%);
+    max-width: 520px;
+    margin: -8px auto 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 112px;
+    padding: 18px 24px;
+    z-index: 3;
+  }
+  /* Even bigger attractive Toby on World Select, Level Select, Identify, Rewards & Home */
+  .home-toby-anchor .toby-actor.toby-lg {
+    width: clamp(304px, 29vw, 418px);
+    height: clamp(350px, 33vw, 480px);
+  }
+  .toby-strip .toby-actor.toby-sm {
+    width: 236px;
+    height: 270px;
+  }
+  .toby-strip-compact .toby-actor.toby-sm {
+    width: 216px;
+    height: 248px;
+  }
+  .question-shell .play-stage:has(#drag-vehicle) .toby-dock {
+    width: 226px;
+  }
+  .question-shell .play-stage:has(#drag-vehicle) .toby-dock .toby-actor.toby-md {
+    width: 214px;
+    height: 246px;
+  }
+  .explore-showcase .toby-dock .toby-actor.toby-md {
+    width: 282px;
+    height: 324px;
+  }
+}
+
+/* On compact phone landscape keep bubble snug right above Toby's head */
+@media (orientation: landscape) and (max-height: 500px) {
+  .toby-dock .toby-speech {
+    margin-bottom: -14px;
+    font-size: 9.5px;
+    padding: 3px 8px;
+  }
+  .toby-dock .toby-speech::after {
+    width: 8px;
+    height: 8px;
+    bottom: -6px;
+    border-width: 2px;
+  }
+  .clue-card {
+    text-align: center;
+    margin: 0 auto;
+  }
+}
+
+
+/* ============================================================================
+   HD FULL-SNEAKER TOBY VISIBILITY + BOLD GLOSSY RED WRONG-ANSWER STATE (v36)
+   ============================================================================ */
+
+/* Crisp vivid RED state when player clicks a wrong answer across ALL modes */
+.choice-card.ref-pill-choice.wrong-answer,
+.choice-card.ref-pill-choice.wrong-shake {
+  background: linear-gradient(180deg, #FF6B5B 0%, #E02828 56%, #AD1414 100%) !important;
+  border-color: #0F2A52 !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.48), 0 5px 0 #750B0B, 0 8px 16px rgba(180, 24, 24, 0.32) !important;
+  color: #FFFFFF !important;
+  -webkit-text-stroke: 2.5px #0F2A52;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0F2A52;
+}
+
+.choice-card:not(.ref-pill-choice).wrong-answer,
+.choice-card:not(.ref-pill-choice).wrong-shake {
+  background: linear-gradient(180deg, #FF7060 0%, #DC2626 62%, #A81414 100%) !important;
+  border-color: #0F2A52 !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45), 0 6px 0 #750B0B, 0 10px 18px rgba(180, 24, 24, 0.32) !important;
+  color: #FFFFFF !important;
+  -webkit-text-stroke: 2px #0F2A52;
+  paint-order: stroke fill;
+}
+
+.drop-zone.wrong-answer,
+.drop-zone.wrong-shake {
+  background: linear-gradient(180deg, #FF6B5B 0%, #DC2626 58%, #A81414 100%) !important;
+  border-color: #0F2A52 !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45), 0 6px 0 #750B0B, 0 10px 18px rgba(180, 24, 24, 0.36) !important;
+}
+
+/* Guarantee 100% visible crisp HD sneakers on EVERY screen (never clipped behind buttons/edges!) */
+.toby-shadow {
+  bottom: 0;
+  width: 66%;
+  height: 16px;
+}
+
+.toby-frame {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
+  padding-bottom: 4px;
+}
+
+.home-toby-anchor {
+  bottom: 12px !important;
+}
+
+@media (min-width: 860px) and (min-height: 540px) {
+  .question-shell .play-stage:has(#drag-vehicle) .toby-dock,
+  .question-shell .play-stage:has(.clue-card) .toby-dock {
+    bottom: 6px !important;
+  }
+  .question-shell .play-stage:has(#drag-vehicle) .toby-dock .toby-actor.toby-md,
+  .question-shell .play-stage:has(.clue-card) .toby-dock .toby-actor.toby-md {
+    height: 238px;
+  }
+  .toby-strip-compact {
+    margin-top: 2px !important;
+    margin-bottom: 6px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .home-toby-anchor {
+    bottom: 8px !important;
+  }
+  .toby-dock {
+    margin-bottom: 2px;
+  }
+}
+
+
+/* --- Anti-multi-touch lock & snappy single-tap handling (v38) --- */
+button,
+.choice-card,
+.drop-zone,
+.match-vehicle,
+.level-card,
+.world-card,
+.strip-thumb,
+.coll-tile {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
+.options-locked,
+.options-locked * {
+  pointer-events: none !important;
+}
+
+.choice-card.wrong-answer {
+  cursor: default;
+}
+
+/* === v39: Clean Joyful Toby — NO TAP ME badge, NO speech bubbles, sleek bottom Hint Toast === */
+.toby-tap-badge,
+.toby-speech,
+.toby-strip-bubble {
+  display: none !important;
+}
+
+.hint-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(20px);
+  z-index: 95;
+  max-width: min(86vw, 640px);
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFEFA8 100%);
+  border: 3.5px solid #0F2A52;
+  box-shadow: 0 5px 0 #C47F0E, 0 12px 24px rgba(15, 42, 82, 0.25);
+  color: #0F2A52;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(15px, 1.8vw, 19px);
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hint-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toby-strip-no-bubble {
+  justify-content: center;
+}
+
+.home-toby-anchor .toby-frame,
+.toby-actor .toby-frame {
+  filter: drop-shadow(0 6px 10px rgba(15, 42, 82, 0.18));
+  transform-origin: 50% 98.5%;
+  will-change: transform;
+}
+
+/* === v40: Lively, Grounded Cartoon Boy Animations (shoes stay 100% planted!) === */
+@keyframes tobyAliveSway {
+  0%   { transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg); }
+  22%  { transform: translateY(-1px) scaleX(0.991) scaleY(1.022) rotate(0.95deg); }
+  50%  { transform: translateY(0) scaleX(1.008) scaleY(0.992) rotate(0deg); }
+  75%  { transform: translateY(-1px) scaleX(0.992) scaleY(1.020) rotate(-0.95deg); }
+  100% { transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg); }
+}
+
+@keyframes tobyThinkSway {
+  0%   { transform: scaleX(1) scaleY(1) rotate(-0.5deg); }
+  35%  { transform: scaleX(0.992) scaleY(1.018) rotate(1.1deg); }
+  68%  { transform: scaleX(1.006) scaleY(0.995) rotate(0.3deg); }
+  100% { transform: scaleX(1) scaleY(1) rotate(-0.5deg); }
+}
+
+@keyframes tobyJoyBounce {
+  0%, 100% { transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg); }
+  25%      { transform: translateY(-6px) scaleX(0.985) scaleY(1.032) rotate(1.8deg); }
+  50%      { transform: translateY(0) scaleX(1.02) scaleY(0.978) rotate(0deg); }
+  75%      { transform: translateY(-5px) scaleX(0.986) scaleY(1.03) rotate(-1.8deg); }
+}
+
+@keyframes tobySpeakRhythm {
+  0%, 100% { transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg); }
+  25%      { transform: translateY(-2px) scaleX(0.99) scaleY(1.028) rotate(1.3deg); }
+  50%      { transform: translateY(0) scaleX(1.01) scaleY(0.992) rotate(-0.6deg); }
+  75%      { transform: translateY(-2.5px) scaleX(0.992) scaleY(1.024) rotate(0.9deg); }
+}
+
+@keyframes tobyShadowPulse {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.42; }
+  50%      { transform: translateX(-50%) scaleX(0.95); opacity: 0.36; }
+}
+
+.toby-motion-alive {
+  animation: tobyAliveSway 3.6s ease-in-out infinite;
+}
+
+.toby-motion-think {
+  animation: tobyThinkSway 4.1s ease-in-out infinite;
+}
+
+.toby-motion-joy {
+  animation: tobyJoyBounce 1.75s ease-in-out infinite;
+}
+
+body.toby-speaking .toby-actor .toby-frame {
+  animation: tobySpeakRhythm 0.82s ease-in-out infinite;
+}
+
+.toby-actor .toby-shadow {
+  animation: tobyShadowPulse 3.6s ease-in-out infinite;
+}
+
+/* ============================================================================
+   v41: STRICT 1920x1080 (16:9) LANDSCAPE-ONLY STAGE + SYNCHRONIZED LIP-SYNC RIG
+   ============================================================================ */
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #173F75 0%, #0B2140 100%);
+}
+
+#app.app-root {
+  width: min(100vw, calc(100vh * 16 / 9), 1920px);
+  width: min(100vw, calc(100dvh * 16 / 9), 1920px);
+  height: min(100vh, calc(100vw * 9 / 16), 1080px);
+  height: min(100dvh, calc(100vw * 9 / 16), 1080px);
+  max-width: 1920px;
+  max-height: 1080px;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  margin: auto;
+  flex-shrink: 0;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  background-color: var(--canvas-home);
+}
+
+/* Lock ALL internal layers strictly inside the 16:9 1920x1080 game container! */
+#app .bg-layer,
+#app .bg-overlay,
+#app .world-fx-canvas,
+#app .particles-canvas,
+#app .feedback-overlay,
+#app .modal-backdrop,
+#app .drag-ghost,
+#app .home-toby-anchor,
+#app .hint-toast {
+  position: absolute !important;
+}
+
+#app .screen-root {
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  z-index: 3;
+}
+
+#app .hint-toast {
+  bottom: 18px;
+}
+
+/* Synchronized Toby facial rig: base + eye blink + audio lip-sync stay 100% locked! */
+.toby-actor {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.toby-rig {
+  position: relative;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  max-width: 100%;
+  max-height: 100%;
+  flex-shrink: 0;
+  transform-origin: 50% 98.5%;
+  will-change: transform;
+  z-index: 2;
+}
+
+.toby-rig .toby-frame {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: none !important;
+  filter: drop-shadow(0 6px 10px rgba(15, 42, 82, 0.18));
+}
+
+.toby-rig .toby-overlay {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  display: block;
+  z-index: 3;
+  transition: opacity 0.03s linear;
+}
+
+body.toby-speaking .toby-actor .toby-rig {
+  animation: tobySpeakRhythm 0.78s ease-in-out infinite;
+}
+
+/* Subtle extra alive breathing & sway on the full rig (keeps eyes+mouth+shoes locked!) */
+body:not(.toby-speaking) .toby-actor .toby-rig.toby-motion-alive {
+  animation: tobyAliveSway 3.6s ease-in-out infinite;
+}
+body:not(.toby-speaking) .toby-actor .toby-rig.toby-motion-think {
+  animation: tobyThinkSway 4.1s ease-in-out infinite;
+}
+body:not(.toby-speaking) .toby-actor .toby-rig.toby-motion-joy {
+  animation: tobyJoyBounce 1.75s ease-in-out infinite;
+}
+
+/* Prevent body-level fixed height media queries from stretching past 1920x1080 */
+@media (max-height: 520px) and (orientation: landscape) {
+  #app.app-root {
+    min-height: 0 !important;
+  }
+}
+
+/* ============================================================================
+   v42: PIXEL-LOCKED 1:1 TOBY RIG + #app-ANCHORED HOME TOBY + ZERO SCROLL FIT
+   ============================================================================ */
+
+/* Make .home-wrap static so .home-toby-anchor anchors directly to #app (16:9 stage)! */
+#app .home-wrap {
+  position: static !important;
+}
+
+#app .home-toby-anchor {
+  position: absolute !important;
+  left: 3.2% !important;
+  bottom: 2.2% !important;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+#app .home-toby-anchor .toby-actor.toby-lg {
+  width: auto !important;
+  height: clamp(220px, 38vh, 420px) !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+@media (max-height: 760px) {
+  #app .home-toby-anchor .toby-actor.toby-lg {
+    height: clamp(210px, 41vh, 305px) !important;
+  }
+  #app .home-toby-anchor {
+    left: 2% !important;
+    bottom: 1.5% !important;
+  }
+}
+
+@media (min-width: 1500px) {
+  #app .home-toby-anchor {
+    left: 4.5% !important;
+    bottom: 2.6% !important;
+  }
+  #app .home-toby-anchor .toby-actor.toby-lg {
+    height: 440px !important;
+  }
+}
+
+/* Guarantee EVERY .toby-rig is strictly 1:1 square matching 1024x1024 PNGs — ZERO overlay drift! */
+.toby-actor {
+  aspect-ratio: 1 / 1 !important;
+  width: auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toby-rig {
+  position: relative;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  flex-shrink: 0;
+  transform-origin: 50% 98.5%;
+  will-change: transform;
+  z-index: 2;
+}
+
+.toby-rig .toby-frame {
+  width: 100% !important;
+  height: 100% !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+  object-fit: fill !important;
+  display: block;
+  animation: none !important;
+  filter: drop-shadow(0 6px 10px rgba(15, 42, 82, 0.18));
+}
+
+.toby-ov-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.toby-rig .toby-overlay {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  display: block;
+  transition: opacity 0.025s linear;
+}
+
+/* Ensure Toby stays crisp and cleanly grounded inside Level 2/6/8/9/10 & modals */
+.question-shell .play-stage .toby-actor.toby-md,
+.explore-showcase .toby-dock .toby-actor.toby-md {
+  aspect-ratio: 1 / 1 !important;
+  width: auto !important;
+}
+
+.feedback-card .toby-actor.toby-fb,
+.complete-card .toby-actor,
+.toby-strip .toby-actor.toby-sm {
+  aspect-ratio: 1 / 1 !important;
+  width: auto !important;
+}
+
+/* Remove tiny scrollbar on Level 1 Identify at 1280x720 */
+@media (max-height: 760px) {
+  .question-shell.identify-shell {
+    padding: 10px 18px !important;
+    gap: 8px !important;
+  }
+  .identify-shell .identify-grid {
+    gap: 10px !important;
+  }
+}
+
+/* ============================================================================
+   v43: CALM REAL CHARACTER ACTIONS (ZERO SHAKING!) + VIVID HD ALL-SCENE CLARITY
+   ============================================================================ */
+
+/* Vivid, razor-sharp 2560x1440 backgrounds on ALL worlds — zero murky wash! */
+#app .bg-layer {
+  filter: contrast(1.04) saturate(1.07);
+}
+.world-land .bg-overlay,
+.world-water .bg-overlay,
+.world-air .bg-overlay {
+  background: radial-gradient(ellipse at 50% 18%, rgba(255, 252, 232, 0.14) 0%, rgba(255, 255, 255, 0) 62%) !important;
+}
+.world-splash .bg-overlay {
+  background: radial-gradient(ellipse at 50% 18%, rgba(255, 250, 215, 0.18) 0%, rgba(255, 255, 255, 0) 60%) !important;
+}
+
+/* Disable ALL shaking/rotating/wobbling animations on Toby everywhere! */
+.toby-motion-alive,
+.toby-motion-think,
+.toby-motion-joy,
+.toby-motion-breathe,
+.toby-motion-walk,
+body.toby-speaking .toby-actor .toby-rig,
+body.toby-speaking .toby-actor .toby-frame,
+body.toby-speaking .toby-frame {
+  animation: none !important;
+  transform: none;
+}
+
+/* 1. IDLE: Calm natural chest breathing ONLY — zero rotation, zero shake, shoes planted! */
+@keyframes tobyCalmIdle {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50%      { transform: scaleY(1.012) scaleX(0.996); }
+}
+.toby-actor .toby-rig.toby-motion-idle {
+  animation: tobyCalmIdle 4.4s ease-in-out infinite !important;
+}
+
+/* 2. THINKING: Calm thoughtful pause with tiny attentive lift — zero wobble! */
+@keyframes tobyCalmThink {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50%      { transform: translateY(-2px) scaleY(1.01); }
+}
+.toby-actor .toby-rig.toby-motion-think {
+  animation: tobyCalmThink 5.0s ease-in-out infinite !important;
+}
+
+/* 3. JOY JUMP (Correct Answer): Smooth ONE-SHOT Pixar parabolic jump + anticipation + soft land! */
+@keyframes tobyJoyJumpOnce {
+  0%   { transform: translateY(0) scaleX(1) scaleY(1); }
+  14%  { transform: translateY(0) scaleX(1.05) scaleY(0.93); }
+  40%  { transform: translateY(-30px) scaleX(0.96) scaleY(1.05); }
+  66%  { transform: translateY(0) scaleX(1.045) scaleY(0.935); }
+  82%  { transform: translateY(-4px) scaleX(0.99) scaleY(1.015); }
+  100% { transform: translateY(0) scaleX(1) scaleY(1); }
+}
+@keyframes tobyShadowJumpOnce {
+  0%   { transform: translateX(-50%) scaleX(1); opacity: 0.44; }
+  14%  { transform: translateX(-50%) scaleX(1.08); opacity: 0.48; }
+  40%  { transform: translateX(-50%) scaleX(0.64); opacity: 0.20; }
+  66%  { transform: translateX(-50%) scaleX(1.06); opacity: 0.48; }
+  100% { transform: translateX(-50%) scaleX(1); opacity: 0.44; }
+}
+.toby-actor .toby-rig.toby-motion-joy-jump {
+  animation: tobyJoyJumpOnce 1.05s cubic-bezier(0.28, 0.84, 0.42, 1) 1 forwards !important;
+}
+.toby-actor .toby-shadow.toby-shadow-jump {
+  animation: tobyShadowJumpOnce 1.05s cubic-bezier(0.28, 0.84, 0.42, 1) 1 forwards !important;
+}
+
+/* 4. VICTORY JUMP (Win / Level Complete): Two joyful celebratory jumps, then calm proud rest! */
+@keyframes tobyVictoryJump {
+  0%   { transform: translateY(0) scaleX(1) scaleY(1); }
+  8%   { transform: translateY(0) scaleX(1.05) scaleY(0.93); }
+  22%  { transform: translateY(-34px) scaleX(0.96) scaleY(1.05); }
+  36%  { transform: translateY(0) scaleX(1.045) scaleY(0.94); }
+  48%  { transform: translateY(0) scaleX(1.04) scaleY(0.95); }
+  64%  { transform: translateY(-28px) scaleX(0.97) scaleY(1.04); }
+  80%  { transform: translateY(0) scaleX(1.035) scaleY(0.95); }
+  100% { transform: translateY(0) scaleX(1) scaleY(1); }
+}
+@keyframes tobyShadowVictory {
+  0%, 36%, 48%, 80%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.44; }
+  22%, 64% { transform: translateX(-50%) scaleX(0.62); opacity: 0.18; }
+}
+.toby-actor .toby-rig.toby-motion-victory-jump {
+  animation: tobyVictoryJump 1.85s cubic-bezier(0.28, 0.84, 0.42, 1) 1 forwards !important;
+}
+.toby-actor .toby-shadow.toby-shadow-victory {
+  animation: tobyShadowVictory 1.85s cubic-bezier(0.28, 0.84, 0.42, 1) 1 forwards !important;
+}
+
+/* 5. ENCOURAGE (Wrong Answer): Warm smiling thumbs-up approving nod — ZERO shaking! */
+@keyframes tobyWarmNod {
+  0%   { transform: translateY(0) scaleY(1); }
+  26%  { transform: translateY(3px) scaleY(0.985); }
+  52%  { transform: translateY(-1px) scaleY(1.01); }
+  76%  { transform: translateY(2px) scaleY(0.99); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+.toby-actor .toby-rig.toby-motion-encourage {
+  animation: tobyWarmNod 0.92s ease-in-out 1 forwards !important;
+}
+
+/* Calm shadow (no distracting wobble pulse while standing) */
+.toby-actor .toby-shadow {
+  animation: none;
+  opacity: 0.42;
+}
+
+/* Crisp HD detail & generous visibility for Toby on ALL gameplay & menu screens */
+.question-shell .play-stage .toby-dock .toby-actor.toby-md,
+.explore-showcase .toby-dock .toby-actor.toby-md {
+  height: clamp(190px, 27vh, 260px) !important;
+  aspect-ratio: 1 / 1 !important;
+  width: auto !important;
+}
+.toby-strip .toby-actor.toby-sm {
+  height: clamp(128px, 18vh, 178px) !important;
+  aspect-ratio: 1 / 1 !important;
+  width: auto !important;
+}
+.feedback-card .toby-actor.toby-fb {
+  height: clamp(150px, 22vh, 215px) !important;
+  aspect-ratio: 1 / 1 !important;
+  width: auto !important;
+}
+.complete-card .toby-actor {
+  height: clamp(175px, 26vh, 250px) !important;
+  aspect-ratio: 1 / 1 !important;
+  width: auto !important;
+}
+.toby-rig .toby-frame {
+  filter: drop-shadow(0 6px 10px rgba(15, 42, 82, 0.22)) contrast(1.03) saturate(1.05);
+}
+
+/* ============================================================================
+   v44: TRUE EDGE-TO-EDGE RESPONSIVE LANDSCAPE (ZERO LETTERBOX, ZERO SCROLL!)
+   Adapts cleanly to EVERY landscape device: 20:9 phones, 16:9, 16:10, 4:3 tablets & 1920x1080+
+   ============================================================================ */
+
+html, body {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: block !important;
+  background: var(--canvas-home) !important;
+}
+
+#app.app-root {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+#app .bg-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  filter: contrast(1.04) saturate(1.07);
+}
+
+#app .screen-root {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)) !important;
+}
+
+/* --- Fluid Home Screen: ALL 4 buttons (including SETTINGS) & top bar ALWAYS fit with ZERO scroll! --- */
+#app .home-wrap {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: clamp(4px, 1.1dvh, 14px) !important;
+  padding: 0 !important;
+}
+
+#app .home-status-bar {
+  width: min(94%, 940px) !important;
+  min-height: clamp(36px, 6.2dvh, 56px) !important;
+  padding: clamp(3px, 0.7dvh, 8px) clamp(10px, 1.6vw, 22px) !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+#app .logo-wrap {
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+#app .logo-badge.ref-banner-title {
+  padding: clamp(6px, 1.2dvh, 16px) clamp(20px, 3.8vw, 58px) clamp(8px, 1.4dvh, 18px) !important;
+}
+
+#app .logo-title {
+  font-size: clamp(22px, 5.2dvh, 60px) !important;
+  line-height: 1.04 !important;
+}
+
+#app .logo-sub {
+  font-size: clamp(9px, 1.55dvh, 14px) !important;
+  padding: clamp(2px, 0.35dvh, 4px) clamp(10px, 1.6vw, 20px) !important;
+  margin-top: clamp(2px, 0.5dvh, 6px) !important;
+}
+
+/* Center 3 Vehicle Portal Cards cleanly scaled to viewport height */
+#app .home-vehicles-centered {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(8px, 1.5vw, 22px) !important;
+  margin: 0 !important;
+  flex-shrink: 1 !important;
+  min-height: 0 !important;
+  width: auto !important;
+  max-width: 68vw !important;
+}
+
+#app .home-vehicles-centered .hero-vehicle-board {
+  width: clamp(108px, min(17vw, 23dvh), 216px) !important;
+  height: clamp(82px, 16.5dvh, 162px) !important;
+  padding: clamp(4px, 0.8dvh, 10px) clamp(6px, 1vw, 12px) clamp(18px, 3dvh, 30px) !important;
+  margin: 0 !important;
+  flex-shrink: 1 !important;
+}
+
+#app .home-vehicles-centered .hero-vehicle {
+  max-height: 88% !important;
+  max-width: 94% !important;
+  object-fit: contain !important;
+}
+
+#app .home-vehicles-centered .hero-cat-pill {
+  font-size: clamp(9px, 1.5dvh, 13px) !important;
+  padding: clamp(2px, 0.35dvh, 4px) clamp(8px, 1.2vw, 16px) !important;
+  bottom: clamp(4px, 0.8dvh, 9px) !important;
+}
+
+/* 4 Stacked Home Buttons: ALWAYS 100% visible above bottom edge — ZERO cutoff! */
+#app .home-btn-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(5px, 1.0dvh, 11px) !important;
+  width: clamp(180px, 24vw, 290px) !important;
+  margin: 0 0 clamp(2px, 0.8dvh, 10px) 0 !important;
+  flex-shrink: 0 !important;
+}
+
+#app .home-btn-stack .home-stack-btn {
+  width: 100% !important;
+  height: clamp(32px, 6.2dvh, 56px) !important;
+  min-height: 0 !important;
+  padding: 0 clamp(14px, 2vw, 26px) !important;
+  font-size: clamp(13px, 2.45dvh, 23px) !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(6px, 0.9vw, 12px) !important;
+}
+
+#app .home-btn-stack .home-stack-btn img,
+#app .home-btn-stack .home-stack-btn svg {
+  width: clamp(16px, 2.9dvh, 28px) !important;
+  height: clamp(16px, 2.9dvh, 28px) !important;
+  flex-shrink: 0 !important;
+}
+
+/* Grounded Joyful Toby — cleanly clear of LAND on 4:3 tablets, 16:10, 16:9 & 20:9 phones! */
+#app .home-toby-anchor {
+  position: absolute !important;
+  left: clamp(6px, 2.4vw, 68px) !important;
+  bottom: clamp(4px, 1.8dvh, 24px) !important;
+  z-index: 6 !important;
+  pointer-events: auto !important;
+}
+
+#app .home-toby-anchor .toby-actor.toby-lg {
+  height: clamp(150px, min(25vw, 41dvh), 430px) !important;
+  width: auto !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+/* Extra tidy spacing on shorter landscape phones (e.g. 640x360, 844x390) */
+@media (max-height: 460px) and (orientation: landscape) {
+  #app .home-vehicles-centered .hero-vehicle-board {
+    width: clamp(94px, 16vw, 138px) !important;
+    height: clamp(72px, 19dvh, 96px) !important;
+  }
+  #app .home-btn-stack {
+    gap: 5px !important;
+    width: clamp(165px, 24vw, 220px) !important;
+  }
+  #app .home-btn-stack .home-stack-btn {
+    height: clamp(29px, 7.6dvh, 36px) !important;
+    font-size: clamp(12px, 3.2dvh, 15px) !important;
+  }
+  #app .home-toby-anchor .toby-actor.toby-lg {
+    height: clamp(140px, 44dvh, 195px) !important;
+  }
+}
+
+/* Extra crisp clearance on narrower 4:3 tablets (e.g. 1024x768) so Toby stays left of LAND */
+@media (max-aspect-ratio: 3/2) and (orientation: landscape) {
+  #app .home-vehicles-centered {
+    max-width: 62vw !important;
+  }
+  #app .home-vehicles-centered .hero-vehicle-board {
+    width: clamp(118px, 17vw, 180px) !important;
+  }
+  #app .home-toby-anchor {
+    left: 1vw !important;
+  }
+  #app .home-toby-anchor .toby-actor.toby-lg {
+    height: clamp(180px, 28vw, 310px) !important;
+  }
+}
+
+/* Smooth fluid gameplay panels so Level 1/2/6/8/9/10 & Learn fit ANY landscape device */
+#app .game-panel,
+#app .world-grid,
+#app .explore-stage,
+#app .levels-wrap {
+  width: min(98%, 1180px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#app .question-shell {
+  width: 100% !important;
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+}
+
+#app .screen-root .top-bar {
+  width: min(98%, 1180px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  flex-shrink: 0 !important;
+}
+
+/* Lock internal overlays cleanly inside #app without forcing 16:9 */
+#app .world-fx-canvas,
+#app .particles-canvas,
+#app .bg-overlay {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ============================================================================
+   v45: NEVER HIDE TOP BAR ON ANY DEVICE! (Fixes flexbox justify-content:center clip bug)
+   + Compact Zero-Scroll Responsive Rewards / Vehicle Collection Screen
+   ============================================================================ */
+
+/* Global fix: flex-start guarantees scrollTop=0 ALWAYS shows .top-bar on EVERY device! */
+#app .screen-root,
+#app .screen-root.align-top {
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: clamp(6px, 1.2dvh, 14px) !important;
+}
+
+/* Keep .top-bar ALWAYS pinned cleanly at the top edge & never shrunk/clipped */
+#app .screen-root > .top-bar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40 !important;
+  flex-shrink: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Vertically center single panels safely (auto margins NEVER push top edge above viewport!) */
+#app .screen-root > .game-panel,
+#app .screen-root > .world-grid,
+#app .screen-root > .explore-stage,
+#app .screen-root > .levels-wrap,
+#app .screen-root > .level-board-shell,
+#app .screen-root > .levels-board-shell,
+#app .screen-root > .world-board-shell,
+#app .screen-root > .complete-card {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+  flex-shrink: 0 !important;
+}
+
+#app .screen-root > .level-board-shell {
+  width: min(96%, 1120px) !important;
+  align-self: center !important;
+}
+
+/* Compact, gorgeous, zero-scroll MY VEHICLE COLLECTION (Rewards) screen */
+#app .rewards-board-shell {
+  width: min(98%, 1260px) !important;
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+  flex-shrink: 0 !important;
+}
+
+#app .rewards-board-shell .level-tab-pill {
+  margin-bottom: -14px !important;
+  padding: clamp(4px, 0.8dvh, 8px) clamp(18px, 2.5vw, 32px) !important;
+  font-size: clamp(14px, 2.2dvh, 22px) !important;
+  position: relative;
+  z-index: 4;
+}
+
+#app .rewards-board-frame {
+  padding: clamp(18px, 2.8dvh, 28px) clamp(8px, 1.4vw, 18px) clamp(8px, 1.4dvh, 14px) !important;
+  gap: clamp(6px, 1.1dvh, 12px) !important;
+}
+
+#app .rewards-hero-strip {
+  gap: clamp(6px, 1vw, 14px) !important;
+}
+
+#app .rewards-hero-item {
+  padding: clamp(2px, 0.5dvh, 5px) clamp(10px, 1.4vw, 16px) clamp(2px, 0.5dvh, 5px) 6px !important;
+  font-size: clamp(12px, 1.8dvh, 15px) !important;
+  gap: 6px !important;
+}
+
+#app .rewards-hero-item strong {
+  font-size: clamp(13px, 2dvh, 18px) !important;
+}
+
+#app .rewards-hero-item img,
+#app .rewards-hero-item .ui-deco-flag {
+  width: clamp(22px, 3.6dvh, 34px) !important;
+  height: clamp(22px, 3.6dvh, 34px) !important;
+}
+
+#app .rewards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: clamp(6px, 1vw, 14px) !important;
+  align-items: stretch !important;
+}
+
+#app .collection-col {
+  border-width: 10px !important;
+  border-image-width: 18px !important;
+  padding: 2px 4px 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#app .collection-col-head {
+  font-size: clamp(11px, 1.75dvh, 15px) !important;
+  padding: 0 4px clamp(3px, 0.6dvh, 6px) !important;
+}
+
+/* 3 columns in Land (2 rows x 3!) & Water (2 rows), 2 columns in Air (2 rows x 2!) -> saves ~110px vertically! */
+#app .collection-col.land .collection-items,
+#app .collection-col.water .collection-items {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: clamp(4px, 0.6vw, 7px) !important;
+  flex: 1 !important;
+}
+
+#app .collection-col.air .collection-items {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: clamp(4px, 0.6vw, 7px) !important;
+  flex: 1 !important;
+}
+
+#app .coll-tile {
+  padding: clamp(3px, 0.55dvh, 6px) 3px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+}
+
+#app .coll-tile > img {
+  height: clamp(32px, 7.2dvh, 64px) !important;
+  width: 94% !important;
+  object-fit: contain !important;
+}
+
+#app .coll-tile span {
+  font-size: clamp(9.5px, 1.45dvh, 12.5px) !important;
+  line-height: 1.1 !important;
+  margin-top: 2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+#app .badges-row {
+  gap: clamp(4px, 0.7vw, 8px) !important;
+}
+
+#app .badge-chip {
+  padding: clamp(3px, 0.55dvh, 6px) clamp(8px, 1vw, 12px) clamp(3px, 0.55dvh, 6px) 6px !important;
+  gap: 6px !important;
+  border-radius: 12px !important;
+}
+
+#app .badge-chip .b-icon img {
+  width: clamp(20px, 3.2dvh, 28px) !important;
+  height: clamp(20px, 3.2dvh, 28px) !important;
+}
+
+#app .badge-title-txt {
+  font-size: clamp(10.5px, 1.55dvh, 13px) !important;
+  line-height: 1.1 !important;
+}
+
+#app .badge-desc-txt {
+  font-size: clamp(9px, 1.25dvh, 10.5px) !important;
+  line-height: 1.1 !important;
+}
+
+/* Keep Toby strip sleek & never pushing panels off top! */
+#app .screen-root > .toby-strip {
+  flex-shrink: 0 !important;
+  margin-top: 0 !important;
+}
+
+#app .screen-root:has(.rewards-board-shell) > .toby-strip .toby-actor.toby-sm {
+  height: clamp(72px, 13dvh, 118px) !important;
+}
+
+/* Small landscape phones (e.g. 844x390): tidy single-line medal chips & clean scrolling below pinned top bar */
+@media (max-height: 520px) and (orientation: landscape) {
+  #app .rewards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  #app .badge-desc-txt {
+    display: none !important;
+  }
+  #app .screen-root:has(.rewards-board-shell) > .toby-strip {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   v47: INTERACTIVE LIVING HOME & MAIN MENU WORLD
+   Clickable cruising Aeroplane, Hot Air Balloon, Sailboat & Car + gentle parallax!
+   ============================================================================ */
+#app .bg-layer {
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+#app .bg-actors-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+#app .bg-actors-layer.hidden {
+  display: none !important;
+}
+
+/* Keep main UI cards/buttons strictly ABOVE background cruisers so zero click conflicts! */
+#app .screen-root > * {
+  position: relative;
+  z-index: 6;
+}
+#app .home-toby-anchor {
+  z-index: 7 !important;
+}
+
+.bg-cruiser {
+  position: absolute;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto !important;
+  filter: drop-shadow(0 6px 10px rgba(15, 42, 82, 0.24));
+  transition: filter 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.bg-cruiser:hover {
+  filter: drop-shadow(0 0 12px rgba(255, 224, 102, 0.85)) brightness(1.08);
+}
+
+.bg-cruiser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Aeroplane soaring high across upper sky with contrail ribbon */
+.bg-plane {
+  top: 11%;
+  left: -14%;
+  width: clamp(66px, 8.2vw, 132px);
+  animation: cruiserPlaneFly 26s linear infinite;
+}
+
+.bg-contrail {
+  position: absolute;
+  top: 52%;
+  right: 82%;
+  width: clamp(46px, 6vw, 100px);
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 100%);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@keyframes cruiserPlaneFly {
+  0%   { transform: translate3d(0, 10px, 0) rotate(-3deg); }
+  25%  { transform: translate3d(32vw, -8px, 0) rotate(-1deg); }
+  50%  { transform: translate3d(62vw, 4px, 0) rotate(1deg); }
+  75%  { transform: translate3d(94vw, -12px, 0) rotate(-2deg); }
+  100% { transform: translate3d(130vw, -4px, 0) rotate(-1deg); }
+}
+
+/* Hot Air Balloon gently drifting & bobbing on upper-left sky */
+.bg-balloon {
+  top: 19%;
+  left: 7%;
+  width: clamp(48px, 5.4vw, 90px);
+  animation: cruiserBalloonDrift 10s ease-in-out infinite;
+}
+
+@keyframes cruiserBalloonDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(14px, -18px, 0); }
+}
+
+/* Sailboat peacefully gliding on sparkling right bay waves */
+.bg-sailboat {
+  bottom: 24%;
+  right: 7%;
+  width: clamp(54px, 6.2vw, 104px);
+  animation: cruiserSailGlide 18s ease-in-out infinite;
+}
+
+@keyframes cruiserSailGlide {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(-18px, -4px, 0); }
+  50%      { transform: translate3d(-34px, 2px, 0); }
+  75%      { transform: translate3d(-14px, -3px, 0); }
+}
+
+/* Cute miniature Car cruising calmly along the curving road far above Toby */
+.bg-car {
+  bottom: 30%;
+  left: 19%;
+  width: clamp(40px, 4.6vw, 76px);
+  animation: cruiserCarCruise 14s ease-in-out infinite;
+}
+
+@keyframes cruiserCarCruise {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.92); }
+  50%      { transform: translate3d(-26px, 26px, 0) scale(1.06); }
+}
+
+/* Joyful bounce feedback when a child taps any background cruiser! */
+@keyframes cruiserTapHop {
+  0%   { scale: 1; }
+  30%  { scale: 1.24; }
+  65%  { scale: 0.94; }
+  100% { scale: 1; }
+}
+/* Joyful bounce feedback when a child taps any background cruiser (never interrupts flight path!) */
+.bg-cruiser-hop img {
+  animation: cruiserTapHop 0.55s ease-out 1;
+}
+
+/* Keep tiny phones uncluttered so UI buttons have 100% breathing room */
+@media (max-height: 460px) and (orientation: landscape) {
+  .bg-car { display: none; }
+  .bg-balloon { top: 16%; left: 3%; width: 42px; }
+  .bg-sailboat { bottom: 20%; right: 3%; width: 46px; }
+}
+
+/* ============================================================================
+   v49: EXPLORE WORLDS — NO CHARACTER + DEAD-CENTER SHOWCASE & CLEAN STRIP
+   ============================================================================ */
+#app .explore-stage-centered {
+  width: min(96%, 1060px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(10px, 1.8dvh, 18px) !important;
+  margin: auto !important;
+}
+
+#app .explore-showcase-centered {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+}
+
+#app .explore-showcase-centered .explore-vehicle-big {
+  margin: 0 auto !important;
+  width: min(100%, 720px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+#app .explore-stage-centered .explore-strip,
+#app .explore-stage-centered .vehicle-strip {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+}
+
+/* ============================================================================
+   v50: LEVEL 1 IDENTIFY — COMPACT PANEL + ASKING TOBY ON LEFT SIDE
+   ============================================================================ */
+#app .identify-row-layout {
+  width: min(98%, 1040px);
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  gap: clamp(10px, 2vw, 24px) !important;
+  margin: 0 auto !important;
+}
+
+#app .identify-toby-left {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+#app .identify-toby-left .toby-actor {
+  height: clamp(190px, min(28vw, 42dvh), 330px) !important;
+  aspect-ratio: 1 / 1 !important;
+  width: auto !important;
+}
+
+#app .identify-shell-compact {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: clamp(460px, 62vw, 720px) !important;
+  padding: clamp(12px, 2dvh, 20px) clamp(14px, 2vw, 24px) clamp(10px, 1.6dvh, 16px) !important;
+  margin: 0 !important;
+}
+
+#app .identify-shell-compact .identify-grid {
+  display: grid !important;
+  grid-template-columns: minmax(170px, 1.05fr) minmax(180px, 0.95fr) !important;
+  gap: clamp(10px, 1.6vw, 18px) !important;
+  align-items: center !important;
+}
+
+#app .identify-shell-compact .identify-vehicle-well {
+  padding: clamp(8px, 1.4dvh, 14px) !important;
+  min-height: clamp(150px, 26dvh, 225px) !important;
+}
+
+#app .identify-shell-compact .identify-vehicle-well > img {
+  max-height: clamp(115px, 20dvh, 175px) !important;
+  width: 96% !important;
+  object-fit: contain !important;
+}
+
+#app .identify-shell-compact .identify-q {
+  font-size: clamp(14px, 2.2dvh, 19px) !important;
+  padding: clamp(6px, 1dvh, 10px) clamp(10px, 1.4vw, 16px) !important;
+}
+
+#app .identify-shell-compact .options-stack {
+  gap: clamp(6px, 1.1dvh, 10px) !important;
+}
+
+#app .identify-shell-compact .ref-pill-choice {
+  padding: clamp(7px, 1.2dvh, 12px) clamp(12px, 1.6vw, 20px) !important;
+  font-size: clamp(13.5px, 2.1dvh, 18px) !important;
+  min-height: 0 !important;
+}
+
+#app .identify-shell-compact .question-footer {
+  margin-top: clamp(6px, 1.2dvh, 12px) !important;
+}
+
+/* Compact phone landscape polish (e.g. 844x390) */
+@media (max-height: 460px) and (orientation: landscape) {
+  #app .identify-toby-left .toby-actor {
+    height: clamp(150px, 44dvh, 185px) !important;
+  }
+  #app .identify-shell-compact {
+    max-width: 72vw !important;
+    padding: 8px 12px 6px !important;
+  }
+  #app .identify-shell-compact .identify-vehicle-well {
+    min-height: 120px !important;
+  }
+  #app .identify-shell-compact .identify-vehicle-well > img {
+    max-height: 92px !important;
+  }
+}
+
+/* ============================================================================
+   v52: HOME — MOVE LAND/WATER/AIR CARDS & PLAY/LEARN/REWARDS/SETTINGS SLIGHTLY UP
+   ============================================================================ */
+#app .home-wrap {
+  justify-content: flex-start !important;
+  gap: clamp(6px, 1.5dvh, 18px) !important;
+}
+
+#app .logo-wrap {
+  margin-top: clamp(4px, 1.6dvh, 22px) !important;
+}
+
+#app .home-vehicles-centered {
+  margin-top: clamp(2px, 0.8dvh, 10px) !important;
+  transform: translateY(-6px);
+}
+
+#app .home-btn-stack {
+  margin-top: clamp(2px, 0.6dvh, 8px) !important;
+  margin-bottom: clamp(14px, 3.2dvh, 42px) !important;
+  transform: translateY(-10px);
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  #app .logo-wrap {
+    margin-top: 2px !important;
+  }
+  #app .home-vehicles-centered {
+    transform: translateY(-2px);
+  }
+  #app .home-btn-stack {
+    margin-bottom: 6px !important;
+    transform: translateY(-4px);
+  }
+}
+
+/* ============================================================================
+   v53: BIGGER LAND/WATER/AIR BOARDS + BUTTON STACK NATURALLY POSITIONED BELOW
+   ============================================================================ */
+#app .home-vehicles-centered {
+  max-width: 78vw !important;
+  gap: clamp(10px, 1.8vw, 28px) !important;
+  margin-top: clamp(4px, 1.0dvh, 14px) !important;
+  transform: translateY(0) !important;
+}
+
+#app .home-vehicles-centered .hero-vehicle-board {
+  flex: 0 0 auto !important;
+  width: clamp(134px, min(21vw, 31dvh), 296px) !important;
+  max-width: none !important;
+  height: clamp(98px, 21dvh, 216px) !important;
+  max-height: none !important;
+  padding: clamp(6px, 1.0dvh, 12px) clamp(8px, 1.2vw, 16px) clamp(22px, 3.6dvh, 40px) !important;
+}
+
+#app .home-vehicles-centered .hero-vehicle {
+  max-height: 92% !important;
+  max-width: 96% !important;
+}
+
+#app .home-vehicles-centered .hero-cat-pill {
+  font-size: clamp(10px, 1.7dvh, 16px) !important;
+  padding: clamp(2px, 0.4dvh, 5px) clamp(10px, 1.4vw, 20px) !important;
+  bottom: clamp(5px, 1.0dvh, 12px) !important;
+}
+
+#app .home-btn-stack {
+  margin-top: clamp(14px, 2.8dvh, 36px) !important;
+  margin-bottom: clamp(10px, 2.0dvh, 28px) !important;
+  transform: translateY(0) !important;
+  gap: clamp(5px, 1.0dvh, 12px) !important;
+}
+
+#app .home-btn-stack .home-stack-btn {
+  height: clamp(32px, 6.2dvh, 60px) !important;
+  font-size: clamp(13px, 2.5dvh, 24px) !important;
+}
+
+@media (max-aspect-ratio: 3/2) and (orientation: landscape) {
+  #app .home-vehicles-centered {
+    max-width: 72vw !important;
+  }
+  #app .home-vehicles-centered .hero-vehicle-board {
+    width: clamp(140px, 21vw, 224px) !important;
+    height: clamp(114px, 21dvh, 182px) !important;
+  }
+  #app .home-btn-stack {
+    margin-top: clamp(14px, 2.6dvh, 30px) !important;
+  }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  #app .home-vehicles-centered .hero-vehicle-board {
+    width: clamp(108px, 17vw, 152px) !important;
+    height: clamp(82px, 22dvh, 108px) !important;
+    padding: 4px 6px 20px !important;
+  }
+  #app .home-btn-stack {
+    margin-top: 8px !important;
+    margin-bottom: 6px !important;
+    gap: 5px !important;
+  }
+  #app .home-btn-stack .home-stack-btn {
+    height: clamp(28px, 7.2dvh, 34px) !important;
+  }
+}
+
+/* ============================================================================
+   v56: LARGER HERO TOBY PROPORTIONAL TO ENLARGED BOARDS & BUTTON STACK
+   ============================================================================ */
+#app .home-toby-anchor {
+  left: clamp(2px, 1.4vw, 38px) !important;
+  bottom: clamp(4px, 1.6dvh, 22px) !important;
+}
+
+#app .home-toby-anchor .toby-actor.toby-lg {
+  height: clamp(185px, min(29vw, 54dvh), 580px) !important;
+  width: auto !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+/* Narrower 4:3 tablets (1024x768): generous hero size without touching LAND or PLAY */
+@media (max-aspect-ratio: 3/2) and (orientation: landscape) {
+  #app .home-toby-anchor {
+    left: 0.4vw !important;
+    bottom: 1.4dvh !important;
+  }
+  #app .home-toby-anchor .toby-actor.toby-lg {
+    height: clamp(210px, 34vw, 360px) !important;
+  }
+}
+
+/* Compact landscape phones (844x390) */
+@media (max-height: 460px) and (orientation: landscape) {
+  #app .home-toby-anchor {
+    left: 4px !important;
+    bottom: 4px !important;
+  }
+  #app .home-toby-anchor .toby-actor.toby-lg {
+    height: clamp(165px, 56dvh, 235px) !important;
+  }
+}

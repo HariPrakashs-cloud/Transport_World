@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3AAEF6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="screen-orientation" content="landscape" />
+  <link rel="manifest" href="manifest.json?v=24" />
+  <link rel="icon" type="image/png" href="Assets/UI/Icons/app_icon.png?v=24" />
+  <link rel="apple-touch-icon" href="Assets/UI/Icons/app_icon.png?v=24" />
+  <title>Transport World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=57" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Dynamic Background Layer -->
+    <div id="bg-layer" class="bg-layer"></div>
+    <canvas id="world-fx-canvas" class="world-fx-canvas" aria-hidden="true"></canvas>
+    <div id="bg-actors-layer" class="bg-actors-layer" aria-hidden="true"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Screen Container -->
+    <main id="screen-root" class="screen-root" aria-live="polite"></main>
+
+    <!-- Floating Drag Ghost (pointer drag-and-drop) -->
+    <div id="drag-ghost" class="drag-ghost hidden" aria-hidden="true"></div>
+
+    <!-- Celebration Particles Canvas -->
+    <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+    <!-- Feedback Overlay Modal (Correct / Hint) -->
+    <div id="feedback-overlay" class="feedback-overlay hidden" role="dialog" aria-modal="true"></div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Landscape-Only Guard Overlay (Android phones & tablets held in portrait) -->
+  <div id="rotate-overlay" class="rotate-overlay" role="alert" aria-live="assertive">
+    <div class="rotate-card">
+      <div class="rotate-device-wrap" aria-hidden="true">
+        <div class="rotate-phone">
+          <div class="rotate-phone-screen"></div>
+          <div class="rotate-phone-dot"></div>
+        </div>
+        <svg class="rotate-arrow-svg" viewBox="0 0 64 64" width="54" height="54">
+          <path d="M18 18a22 22 0 0 1 32 10" fill="none" stroke="#167EF5" stroke-width="6" stroke-linecap="round"/>
+          <path d="M40 28l11 3 1-11" fill="none" stroke="#167EF5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <img class="rotate-toby" src="Assets/Characters/Toby/Happy/toby_happy.png?v=51" alt="Toby" />
+      <h2 class="rotate-title">Turn Your Device Sideways!</h2>
+      <p class="rotate-msg"><strong>Transport World</strong> is made for <strong>Landscape Mode</strong> on phones and tablets!</p>
+      <div class="rotate-pill">Rotate to Play</div>
+    </div>
+  </div>
+
+  <script defer src="js/bundle.js?v=57"></script>
+</body>
+</html>
